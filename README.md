@@ -63,6 +63,14 @@ The full binary matrix at 512 takes 12 GiB packed. An RTX 4090 built it, checked
 
 Run `python3 verify_results.py` to compare saved measurements with the formula. The [reproduction guide](REPRODUCE.md) covers rerunning the measurements and the smaller exhaustive tests.
 
+## Higher Smith layers
+
+[Draft PDF](smith/Affine-Smith-profile.pdf) · [LaTeX source](smith/affine-smith.tex) · [Evaluator and reproduction guide](smith/README.md)
+
+The rank above is the first entry $m_0$ of the Smith profile. The [follow-up](smith/) counts which additional readings become distinguishable when line sums are taken modulo higher powers of $p$. It gives an argument for $m_2$ at every prime and depth, with one small finite check. The proposed recurrence for the full profile is proved in the draft for $k \le p+1$ and covers a growing range of layers beyond that. Its unrestricted extension remains conjectural.
+
+The Smith argument awaits independent review. The Lean verification here covers the original rank theorem only.
+
 ## Scope and prior work
 
 [Łaba and Trainor](https://doi.org/10.5070/C65165028) discuss affine incidence rank and the recognition of hyperplane functions. [Dvir](https://arxiv.org/abs/2604.25822) gives bounds in general dimension. Babanskyy’s preprints at [depth two](https://aixiv.online/abs/2609.03276) and [depth three](https://aixiv.online/abs/2609.03277) give more detailed Smith information at those depths. Section 5 of the note explains the relation to earlier interpolation and ordering techniques.
@@ -71,4 +79,4 @@ This argument concerns the affine plane and rank modulo $p$. Higher dimensions, 
 
 ## Provenance
 
-This question arose from studying how much information families of linear observations recover. OpenAI’s ChatGPT carried out much of the mathematical development, including derivation of the formula and proofs. It also wrote the Lean formalization, wrote and ran the verification programs, searched the literature, and drafted and revised the note. Finite checks support the argument. The proof does not depend on them.
+This question arose from studying how much information families of linear observations recover. OpenAI’s ChatGPT carried out much of the mathematical development, including derivation of the formula and proofs. It also wrote the Lean formalization, wrote and ran the verification programs, searched the literature, and drafted and revised the note. Finite checks support the argument. The rank proof does not depend on them.

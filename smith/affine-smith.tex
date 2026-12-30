@@ -1,0 +1,531 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,xcolor,microtype,booktabs}
+\usepackage[left=55bp,right=55bp,top=61bp,bottom=58bp]{geometry}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={Smith layers of affine line sums},pdfauthor={}]{hyperref}
+\ifdefined\withmarks\pagestyle{empty}\else\pagestyle{plain}\fi
+\linespread{1.205}
+\definecolor{ink}{HTML}{172F46}
+\definecolor{sea}{HTML}{00635B}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cut}[1]{\left(#1\right)_+}
+\newcommand{\step}[1]{\textsf{\textbf{\color{sea}#1}}\enspace}
+\newcommand{\head}[1]{{\sffamily\bfseries\fontsize{20}{23}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{7pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+\raggedbottom\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\LL}{\Lambda}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\vp}{v_p}
+\head{Smith layers of affine line sums}
+Fix a prime \(p\) and depth \(k\ge1\). Put \(q=p^k,\ Q=q/p,\ e=q-Q,\ D=q+Q\).
+On \((\Z/q\Z)^2\), use the integer matrix \(A_k\) with one column per point and one row per line
+\(ax+by=z\). At least one of \(a,b\) is a unit. Identify normals up to unit scaling and use every
+intercept. Write \(m_j(k)\) for the number of nonzero Smith entries of valuation \(j\) at \(p\).
+
+\sub{Count information before taking differences}
+For \(r\ge0\), let
+\[
+ \LL_r(k)=\log_p|\im(A_k\bmod p^r)|=\sum_{j\ge0}(r-j)_+m_j(k),\qquad u_+=\max(u,0).
+\]
+Thus \(\LL_0=0,\ m_0=\LL_1\), and \(m_j=\LL_{j+1}-2\LL_j+\LL_{j-1}\) for \(j\ge1\).
+One Smith entry \(p^j\) times a unit supplies one new base-\(p\) digit at each precision above \(j\).
+The second difference counts entries that start supplying digits at that step.
+
+For \(B_h=(p+1)p^{h-1},\ \phi_h=(p-1)p^{h-1}\) define
+\[
+ w_i=i+\sum_{h=1}^{k-1}\phi_h\lfloor i/B_h\rfloor,\qquad
+ R_k(n)=\sum_{i=0}^{D-1}(n-w_i)_+ .
+\]
+For \(n>q\) keep the same \(D\) weights. These are the cyclic-difference weights of [1].
+
+\step{Theorem (draft).}For \(r=1\) we have \(\LL_1(k)=R_k(q)\). For \(2\le r<k\),
+the following recursion holds in the range specified below.
+\[
+ \color{sea}\boxed{\displaystyle \LL_r(k)=R_k(Q+re)+\LL_{r-1}(k-1).} \tag{1}
+\]
+For every prime the following condition suffices.
+\[
+ \color{sea}p(k-r)\ge k-1.
+\]
+Consequently we obtain an explicit count at every index
+\(0\le j\le \lfloor (p-1)(k-1)/p\rfloor\). For \(p=2\) this reaches halfway through
+the indices below the boundary. For \(2\le k\le p+1\), it reaches \(j=k-2\), which suffices
+for the entire profile by transfer and the total valuation [3].
+
+\step{Second layer.}The argument gives \(m_2\) at every depth \(k\ge4\) except
+\(p=2,k=4\), where a short exact calculation closes the gap. The smaller depths
+follow from [2, 3]. More generally, for each fixed \(j\), only finitely many prime-depth
+pairs remain outside these results.
+
+\step{Conjecture.}Equation (1) holds throughout \(1\le r<k\), taking the second term as
+zero for \(r=1\). The proof below gives a lower bound everywhere in this range. At \(r=k\)
+the recursion can fail. Page 2 gives the boundary rule. This is a research draft for review.
+
+\newpage
+\head{1 \quad Reading off the multiplicities}
+For \(j\ge1\) define the triangular sum
+\[
+ T_j(k)=\sum_{i<D}\big(e-|w_i-Q-je|\big)_+.
+\]
+It is the second difference of \(R_k(Q+re)\) centered at \(r=j\). Since
+\(R_k(Q)=R_{k-1}(Q)\) for \(k\ge2\), (1) gives \(m_1(k)=T_1(k)\) for \(k\ge3\).
+The identity for \(R_k\) follows because weights below \(Q\) use only indices \(i<B_{k-1}\).
+
+Whenever the recursion applies through \(r=j+1<k\), for \(j\ge2\),
+\[
+ \color{sea}\boxed{\displaystyle m_j(k)=T_j(k)+m_{j-1}(k-1)=\sum_{a=0}^{j-1}T_{j-a}(k-a).} \tag{2}
+\]
+Each summand uses its own board size and direction weights. In particular, for every \(k\ge4\), \(m_2(k)=T_2(k)+T_1(k-1)\).
+For \(k=1\) one has \(m_2=0\), and for \(k=2\) one has \(m_2=p(p-1)^2(p+2)/4\) [2].
+At \(k=3\) use the boundary rule below with the two known lower layers.
+
+\sub{The boundary and upper layers}
+By Babanskyy [3, Theorems 2.3--2.4], the rank is \(q^2\), the largest index is \(2k-1\), and
+\[
+ \sigma_k:=\sum_j j m_j(k)=\frac12\left(kq^2-\frac{p(q^2-1)}{p^2-1}\right),\qquad
+ m_{k+h}(k)=m_{k-2+h}(k-1)\quad(1\le h<k).
+\]
+For \(r\ge k\) the identity
+\[
+ \LL_r(k)=rq^2-\sigma_k+\sum_{j>r}(j-r)m_j(k) \tag{3}
+\]
+therefore has a known right side once the smaller board is solved. At \(k=1\) initialize with
+\(m_0=p(p+1)/2,\ m_1=p(p-1)/2\). Equations (1) and (3) together give an algorithm for
+all indices, conditional only where (1) remains conjectural.
+
+\sub{Two boards explain the cutoff}
+At \(p=2,\ k=4\) the weights contributing to \(T_2\) lie strictly between 16 and 32.
+The center is 24. The sum gives 30, and the smaller board supplies \(m_1(3)=6\).
+Thus \(m_2(4)=36\). The whole profile is
+\[
+ (96,\ 30,\ 36,\ 64,\ 21,\ 6,\ 2,\ 1).
+\]
+At \(p=2,\ k=3\), the values \(\LL_1=30,\ \LL_2=66\) come from (1).
+The last two multiplicities are \(2,1\), so (3) gives
+\(\LL_3=192-75+2+2=121\). Hence \(m_2=121-132+30=19\).
+Extending (1) to \(r=3\) would give \(96+22=118\), missing three digits.
+Even the corrected recursion needs its boundary condition.
+
+\newpage
+\head{2 \quad Triangular reduction to one variable}
+The strategy is to add one direction at a time. A product of point differences kills
+all preceding directions. It always gives a lower bound for the information added at
+this step. To prove equality we must show that every other way to kill those directions
+gives an output in the same cyclic ideal.
+Write \(\E_n=\Zp[S]/(S^n-1)\), \(t=S-1\). Use \(X,Y\) for the two source group
+generators. A point \((u,v)\) is \(X^uY^v\). On the branch with normal \((a,b)\) substitute
+\(X=S^a,Y=S^b\). This encodes all intercepts in one element of \(\E_q\).
+For \(i=(p+1)m+s\), \(0\le s\le p\), order the normals by
+\[
+ v_i=(1,pm+s)\quad(s<p),\qquad v_i=(pm,1)\quad(s=p).
+\]
+Put \(H_i=X^{-b_i}Y^{a_i}-1,\ P_i=\prod_{\ell<i}H_\ell\).
+On branch \(j\), \(H_\ell\) evaluates to \(S^{\det(v_\ell,v_j)}-1\). On branches \(j<i\),
+\(P_i\) vanishes. Denote its value at \(i\) by \(d_i\).
+
+\step{Divisibility.}On each branch \(j\ge i\), the value of \(P_i\) is a multiple of \(d_i\) in
+\(\E_q\). Indeed \(p^h\mid\det(v_\ell,v_j)\) exactly when \(\ell\equiv j\bmod B_h\)
+for \(1\le h<k\), as follows by comparing the slopes. Among \(\ell<i\) each such count is
+at least \(\lfloor i/B_h\rfloor\), with equality for \(j=i\). A factor \(S^a-1\) with
+\(\vp(a)=u<k\) is \(S^{p^u}-1\) times a unit (the remaining factor has unit augmentation).
+The latter difference factors as \(t\prod_{h=1}^u\Phi_{p^h}(S)\).
+Comparing exponents proves the assertion. The degrees of these distinguished factors sum to \(w_i\).
+
+\sub{When the lower bound is exact}
+Let \(\ell_r(d;k)=\log_p|d(\E_q/p^r)|\), with \(\ell_0=0\). Project the line image
+successively onto its first \(i+1\) branches. The kernel on forgetting branch \(i\) contains
+the ideal generated by \(d_i\), by using \(P_i\) times a polynomial in the coordinate
+whose value on branch \(i\) is \(S\). Therefore
+\[
+ \LL_r(k)\ \ge\ \sum_{i<D}\ell_r(d_i;k). \tag{4}
+\]
+Equality follows if every \(g\in\E_q\) with \(d_i g\in p^r\E_q\) extends to a bivariate
+polynomial \(G\) whose restriction at \(i\) is \(g\) modulo \(p^r\), and for which
+\(d_iG_j\in p^r\E_q\) on every branch \(j\).
+
+Indeed, if a source vanishes on the first \(i\) branches modulo \(p^r\), remove its
+restrictions one at a time. Given a representative \(P_\ell f\) for \(\ell<i\), extend
+\(f_\ell\) as above and subtract \(P_\ell G\), which has zero output everywhere by
+divisibility. The remaining \(f-G\) lies in \((H_\ell)\) modulo \(p^r\), since quotienting by
+\(H_\ell\) gives the cyclic group on that branch. This reaches \(P_i f'\), proving the reverse
+inclusion for the projection kernel.
+
+\newpage
+\head{3 \quad The cyclic calculation}
+Allow \(d\) to be any product of differences \(S^a-1\), \(q\nmid a\), including the empty
+product. Let \(w=\sum_a p^{\vp(a)}\), \(d_0=d\bmod(S^Q-1)\). Write \(e'=e/p\)
+when \(k\ge2\). We claim
+\[
+ \ell_1(d;k)=(q-w)_+,\qquad
+ \ell_r(d;k)=(Q+re-w)_++\ell_{r-1}(d_0;k-1)\quad(r\ge2,\ k\ge2). \tag{5}
+\]
+The first equality follows in \(\F[t]/t^q\) since \(\ord_t(S^a-1)=p^{\vp(a)}\). Zero products
+on the smaller board have length zero.
+
+\step{Two components.}Let \(\zeta\) be a primitive \(q\)-th root, \(\pi=\zeta-1\),
+\(\OO=\Zp[\zeta]\), and normalize \(v(\pi)=1\). The Eisenstein polynomial
+\(\Phi_q(1+t)\) gives \(v(p)=e\). Thus \(v(d(\zeta))=w\).
+There is an identification
+\[
+ \E_q=\{(f_0,z)\in\E_Q\times\OO\mid z\equiv f_0(\zeta)\pmod{\pi^Q}\}.
+\]
+Indeed \(S^q-1=(S^Q-1)\Phi_q(S)\), with relatively prime factors over the fraction
+field. Lifting \(f_0\) and adding multiples of \(S^Q-1\) realizes precisely those \(z\),
+since \(v(\zeta^Q-1)=Q\). Evaluate a coarse class at \(\zeta\) using its degree-\({<}Q\)
+representative in \(t\). Thus \(df\) is divisible by \(p^r\) exactly when
+\[
+ d_0 f_0=p^r y,\qquad d(\zeta)z\equiv p^r y(\zeta)\pmod{\pi^{re+Q}} . \tag{6}
+\]
+
+\step{Weight estimate.}Give \(p,t\) weights \(e',1\) in \(\E_Q\).
+Reduction by the monic \((1+t)^Q-1\) never lowers weight. Indeed the coefficient of
+\(t^j\) for \(0<j<Q\) has valuation \(k-1-\vp(j)\), so its weight plus \(j\) is at least \(Q\).
+Every nonzero factor of \(d_0\) has weight at least its contribution to \(w\).
+Thus \(v(p^r y(\zeta))\ge w+r(e-e')\ge w+Q\) in (6).
+
+For the last inequality use \(r\ge2\) and \(e-e'=(p-1)^2Q/p\).
+In the coarse ring a polynomial of weight at least \(Q+a e'\) vanishes modulo \(p^{a+1}\),
+since its reduced representative has degree at most \(Q-1\).
+
+If \(w\le re\), (6) forces \(z\in\pi^Q\OO\), equivalently \(f_0=p x\) by compatibility.
+The remaining coarse condition is \(d_0x\in p^{r-1}\E_Q\). Each such \(f_0\) permits
+exactly one class of \(z\) modulo \(\pi^{Q+re-w}\) within \(\pi^Q\OO\).
+The base-\(p\) log of the index is \(Q+\ell_{r-1}(d_0;k-1)+re-w\).
+
+If \(w>re\), then \(d_0\in p^{r+1}\E_Q\), since \(re\ge Q+r e'\) and degrees are below
+\(Q\). Only \(v(z)\ge(Q+re-w)_+\) remains. Projection to \(\OO\) is onto, proving (5).
+
+The two terms in (5) have different origins. The first counts orders available at the
+primitive root, including the compatibility interval of length \(Q\). The second repeats
+the calculation one level down, with one fewer digit of precision.
+
+\newpage
+\head{4 \quad What has to lift}
+Summing (5) for the products \(d_i\) unrolls the right side of (1). In fact, reduction
+to depth \(k-1\) gives its first \(B_{k-1}\) products in exactly the same order. Every later
+product contains a zero factor at that depth. Thus (4) gives the unconditional bound,
+for \(1\le r\le k\),
+\[
+ \LL_r(k)\ \ge\
+ \sum_{a=0}^{r-1}R_{k-a}\big(p^{k-a-1}+(r-a)\phi_{k-a}\big). \tag{7}
+\]
+The inequality \(p(k-r)\ge k-1\) passes to \((k-1,r-1)\) until \(r=1\). It remains to prove the
+extension property on page 3 within that range. We work with any product \(d\) as on
+page 4, and may arrange that the prescribed branch is \((1,0)\) by changing coordinates.
+Normalizing a branch multiplies its intercept by a unit. The automorphism
+\(S\mapsto S^u\) for that unit preserves the ideal \((d)\), since each difference changes
+by a unit. This justifies the coordinate change.
+
+\sub{One generator is enough}
+Set \(s_r=\ell_r(d;k)-\ell_{r-1}(d;k)\). The reduction modulo \(p\) of
+\(\{g\mid dg\in p^r\E_q\}\) is precisely the ideal \((t^{s_r})\).
+Indeed its codimension is the number of Smith entries of multiplication by \(d\)
+with valuation below \(r\), by diagonalizing over \(\Zp\). Every ideal in \(\F[t]/t^q\) is a power of \(t\).
+
+For \(s_r<q\), one can therefore construct just one \(G\) with axis order \(s_r\) modulo \(p\)
+and \(dG_j\in p^r\E_q\) on every branch. Multiply by a polynomial in \(X\) to match a
+given \(g\) modulo \(p\). Divide the remaining axis difference by \(p\) and extend it at
+precision \(r-1\). When \(s_r=q\) only the latter step is needed. This is induction in \(r\).
+At \(r=1\) use \((X-1)^{(q-w)_+}\), since every substituted \(X-1\) has order at least one.
+
+\sub{The two regimes}
+Write \(s'\) for the corresponding index at \((k-1,r-1)\) with \(d_0\), taking \(s'=0\)
+for \(d_0=0\). If \(w\ge Q+(r-1)e\), then \(s'=0\) by the weight estimate, and
+\(s_r=(Q+re-w)_+\) by (5). Again \((X-1)^{s_r}\) works. Its product with \(d\)
+has primitive valuation at least \(Q+re\), and its coarse product vanishes modulo
+\(p^{r+1}\) by weight. Indeed, either a coarse factor is zero or each substituted difference has
+weight at least its indicated contribution, and \(w+s_r\ge Q+re\).
+
+Otherwise \(s_r=e+s'\). Choose a polynomial \(G_0\) at the preceding depth with
+axis order \(s'\) and \(d_0(G_0)_j\in p^{r-1}\E_Q\) on every branch. If \(d_0=0\),
+take \(G_0=1\). For the construction we need only \(s'<Q\).
+The next two pages build the first factor in this construction.
+
+\newpage
+\head{5 \quad A polynomial for the two charts}
+The polynomial \(\Phi_q(X)\) vanishes when \(X=\zeta\). When \(X=\zeta^{pb}\) it equals
+\(p\). We want to cancel this second value while affecting the first chart only at high
+precision. This is the role of the product \(D_e\) below.
+Put \(M=ke-(k-1)e'\), so \(M\ge re\) in the stated range. Write
+\[
+ D_e(X,Y)=\prod_{u=0}^{e-1}(Y-X^u),\qquad F=\Phi_q(X)+D_e H .
+\]
+We construct \(H\in\Zp[X,Y]\) so that on every primitive branch
+\[
+ \begin{array}{ll}
+ X=\zeta,\ Y=\zeta^a & v(D_e)\ge M,\\
+ X=\zeta^{pb},\ Y=\zeta & D_e H\equiv-p\pmod{\pi^M}.
+ \end{array} \tag{8}
+\]
+Hence \(v(F)\ge M\) on both charts, and \(F(X,1)=\Phi_q(X)\).
+The first line follows by counting \(u\equiv a\bmod p^h\), giving at least
+\(e+\sum_{h<k,\ h\ge1}\phi_h\lfloor e/p^h\rfloor=M\).
+
+\sub{Interpolating on the second chart}
+For \(d_*=\min(\vp(b),k-1)\), with \(\vp(0)=\infty\), \(X\) has order \(Q/p^{d_*}\).
+Multiplying over complete periods gives \(D_e=(\zeta^{Q/p^{d_*}}-1)^{(p-1)p^{d_*}}\).
+Thus the desired value for \(H\) is the unit
+\[
+ h_l=-p/(\zeta^{Q/p^l}-1)^{(p-1)p^l}\quad\text{at } l=d_* .
+\]
+For \(1\le l<k\) we have \(v(h_l-h_{l-1})\ge le-e'\).
+Indeed, put \(z=\zeta^{Q/p^l}-1\). The quotient
+\(((1+z)^p-1)/z^p\) differs from 1 by valuation \(e-e/p^l\), by the binomial expansion.
+Raise it to \((p-1)p^{l-1}\). A \(p\)-th power sends precision \(a\) to at least
+\(\min(pa,a+e)\). For odd \(p\) each step gains \(e\). For \(p=2,\ l\ge2\), the first
+step reaches \(2e-2e/2^l\ge2e-e'\), and subsequent steps gain \(e\).
+This proves the estimate, including \(l=1\).
+
+Let \(I_l(X)=\sum_{u=0}^{p^l-1}X^{uQ/p^l}\).
+On the second chart \(I_l/p^l\) is the indicator of \(l\le d_*\).
+The exact expression \(h_0+\sum_{l=1}^{k-1}(h_l-h_{l-1})I_l/p^l\) may have nonintegral
+coefficients. We replace \(I_l\) by a polynomial divisible coefficientwise by \(\pi^{e'}\).
+
+Put \(n=Q/p\) and
+\[
+ P(X)=\prod_{j=0}^{e'-1}(X-\zeta^{pj}),\qquad
+ J_l(X)=I_l(X)-P(X)(X-1)^{n-Q/p^l}.
+\]
+The next page proves the two estimates needed for this replacement.
+
+\newpage
+\head{6 \quad Integrality and coarse values}
+\step{Coefficient estimate.}We have \(P(X)\equiv(X-1)^{e'}\pmod{\pi^{e'}}\).
+Split the product into \(p-1\) blocks of length \(n=Q/p\). Write \(Z=\zeta^p\).
+A shift of a block by \(n\) does not change its coefficients to this precision since
+\(v(Z^n-1)=Q\). For the initial block, the coefficient of \(X^{n-j}\), up to a sign
+and a power of \(Z\), is
+\[
+ {n\brack j}_Z=\prod_{u=0}^{j-1}\frac{1-Z^{n-u}}{1-Z^{j-u}} .
+\]
+This finite product identity follows by induction when multiplying by \(X-Z^{n-1}\).
+For \(0<j<n\), the terms at \(n-u\) and \(u\) have identical valuation for
+\(1\le u<j\). The remaining valuation is \(Q-p^{1+\vp(j)}\ge e'\).
+The constant term \((-1)^nZ^{n(n-1)/2}\) equals \(-1\) modulo \(\pi^{e'}\)
+since the exponent is divisible by \(n\) for odd \(p\), and by \(n/2\) for \(p=2\).
+Thus each block reduces to \(X^n-1\equiv(X-1)^n\). Since
+\(I_l\equiv(X-1)^{Q-Q/p^l}\bmod p\), we get \(J_l\equiv0\bmod\pi^{e'}\).
+
+\step{Evaluation estimate.}At \(X=\zeta^{pb}\), counting congruences gives
+\[
+ v(P(X))\ge p\left(e'+\sum_{h=1}^{k-2}\phi_h\lfloor e'/p^h\rfloor\right)
+ =M-e+e' .
+\]
+Consequently \(H_*(X)=h_0+\sum_{l=1}^{k-1}p^{-l}(h_l-h_{l-1})J_l(X)\) is integral
+and differs from the prescribed unit by valuation at least \(M-e\).
+Lift its coefficients in \(\OO\) to polynomials in \(Y\) over \(\Zp\), using \(Y=\zeta\).
+The resulting \(H\) proves (8).
+
+\sub{Coarse values of \(F\)}
+Write \(S\) now in \(\E_Q\). On every branch \(F=pC\). In the finite chart \(X=S\),
+\(C=1\) exactly because \(e\ge Q\) and \(D_e\) has a zero factor.
+In the other chart \(X=S^{pb},Y=S\), \(\Phi_q(X)=p\). For odd \(p\), \(D_e\) has weight
+at least \(e\ge Q+e'\), so \(C\equiv1\bmod p\).
+
+For \(p=2\), \(D_Q=t^Q\prod_{u<Q}(1-(S^{2bu}-1)/t)\), using polynomial quotients.
+The product modulo 2 equals \(1+O(t^{Q/2})\). Indeed for length \(m\) a power of two,
+pair \(u\) with \(u+m/2\). Their factors agree modulo \(t^{m-1}\), so the product
+equals the square of the half product to that precision. Induct from \(m=2\).
+As \(t^Q\equiv-2t^{Q/2}\bmod4\) in \(\E_Q\), we obtain \(C\equiv1-t^{Q/2}H\bmod2\).
+In either chart \(C\bmod p\) is therefore the restriction of a polynomial \(C_*(X,Y)\)
+chosen separately on that chart.
+
+\newpage
+\head{7 \quad The remaining compatibility condition}
+Take \(G=F G_0\) provisionally. On each branch \(dG_0\) has primitive valuation
+at least \(Q\), because it vanishes modulo \(p\) on the coarse board and
+\(\OO/\pi^Q=\F[t]/t^Q\). Thus \(dG\) has primitive valuation at least \(re+Q\).
+On the smaller board its value is \(p C d_0G_0\), divisible by \(p^r\).
+By (6) we still have to add a polynomial \(L\) satisfying, branch by branch,
+\[
+ d_0L\equiv0\pmod{p^{r+1}}\ \text{ in }\E_Q,\qquad
+ dL\equiv p^r C_*\, (d_0G_0/p^{r-1})(\zeta)\pmod{\pi^{re+Q}} . \tag{9}
+\]
+In the second expression evaluate \(C_*\) on the primitive branch. All factors after
+\(p^r\) matter only modulo \(\pi^Q\). We construct separate corrections, each invisible
+on the other chart to the precisions in (9).
+
+\sub{Newton expansion on one chart}
+Use coordinates \(U,V\) with \(U=S,\ V=S^{c a}\). Take \(U=X,V=Y,c=1\) on the finite
+chart and \(U=Y,V=X,c=p\) on the other. Set
+\[
+ N_j=\prod_{u<j,\ u\ge0}(V-U^{cu}),\quad
+ d_j^*(S)=\prod_{u<j,\ u\ge0}(S^{cj}-S^{cu}),\quad
+ W_j=\sum_{h=1}^j p^{\vp(ch)}.
+\]
+Expand \(G_0=\sum_j N_j g_j(U)\) by monic division. On the coarse board only \(j<Q/c\)
+contribute. For these indices the ratio \(N_j(S,S^{ca})/d_j^*(S)\) is a polynomial
+\(B_{ja}(S)\) before reduction, zero for \(a<j\), one for \(a=j\), and otherwise the
+Gaussian binomial \({a\brack j}_{S^c}\). Polynomiality follows by the usual recursion
+\({a\brack j}_z={a-1\brack j-1}_z+z^j{a-1\brack j}_z\).
+Use nonnegative slope representatives throughout.
+
+Since \(d_0G_0\) is divisible by \(p^{r-1}\) on all coarse branches, triangular
+subtraction for \(a=0,\ldots,Q/c-1\) shows that each
+\[
+ b_j=d_0 d_j^* g_j/p^{r-1}\in\E_Q
+\]
+is integral. Thus the coarse quotient on branch \(a\) is \(\sum B_{ja} b_j\),
+also for any fine representative of \(a\) by polynomial evaluation in \(\E_Q\).
+Ignore \(b_j\equiv0\bmod p\). For all remaining indices the coarse weight estimate forces
+\[
+ w+W_j<Q+(r-1)e',\qquad
+ \rho_j:=\ord_t(\bar b_j)\ge w+W_j-(r-1)e'. \tag{10}
+\]
+Indeed division by \(p^{r-1}\) removes weight \((r-1)e'\), and any surviving coefficient
+has degree below \(Q\). Thus for
+\(\alpha=re-w-W_j+\rho_j\) we have \(\alpha\ge re-(r-1)e'\ge e\).
+
+\newpage
+\head{8 \quad Correcting one chart at a time}
+For each retained \(j\), choose a polynomial \(h(U)\) over \(\Zp\) such that
+\[
+ d(\zeta)d_j^*(\zeta)\pi^\alpha h(\zeta)=p^r b_j(\zeta).
+\]
+Here \(b_j(\zeta)\) uses the lift on page 4. Both sides before the unknown unit have
+valuation \(re+\rho_j\), so this is possible. We can freely modify the choice of unit
+when a different factor with the same valuation replaces \(\pi^\alpha\).
+
+\step{Finite chart.}Use the summand
+\[
+ L_j=N_j (X^Q-1)(X-1)^{\alpha-Q}h(X)\,C_* .
+\]
+Adjust \(h\) for \((\zeta^Q-1)\pi^{\alpha-Q}\) in place of \(\pi^\alpha\).
+It vanishes on both coarse charts and at every primitive branch in the other chart.
+On the intended primitive branch the factor \(B_{ja}(\zeta)\) appears exactly as required
+by (9).
+
+\step{Other chart.}Use instead
+\[
+ L_j=N_j\, D_e H\, (Y-1)^{\alpha-e} h(Y)\, C_* .
+\]
+On this chart replace \(\pi^\alpha\) by \(-p\pi^{\alpha-e}\) in choosing \(h\).
+By (8) this replacement has relative precision \(M-e\ge Q\), enough for (9).
+The product \(d_0 L_j\) has coarse weight at least \(w+W_j+\alpha\ge re\ge Q+r e'\)
+on this chart. Here \(N_j\) has weight at least \(W_j\) by the divisibility on page 8,
+and each factor of \(D_e\) has weight at least one. Thus \(d_0 L_j\) vanishes modulo
+\(p^{r+1}\). On the finite coarse chart \(D_e\) vanishes identically.
+
+On the finite primitive chart \(N_j\) has valuation at least \(j\). Hence
+\(v(dL_j)\ge re+\rho_j+M-e-(W_j-j)\).
+It suffices that
+\[
+ M-e\ge Q+W_j-j-\rho_j . \tag{11}
+\]
+By (10) the right side is at most \(Q+(r-1)e'-w-j\).
+For odd primes or \(r\ge3\) we have \((r-1)(e-e')\ge Q\), so \(M-e\ge(r-1)e\)
+suffices. For \(p=2,r=2,k\ge4\) use \(M-e=(k-1)Q/2\ge Q+e'\).
+
+At \(p=2,r=2,k=3\) we have \(M-e=Q=4,\ e'=2,\ j<2\).
+If \(j=0\) then \(W_j=0\). If \(j=1\), use \(w\ge1\) to obtain
+\(Q+e'-w-j\le Q\). The empty product \(d=1\) needs no construction since
+\(s_r=q\).
+This proves (11). Summing both families now proves (9).
+
+\newpage
+\head{9 \quad Closing the induction}
+Let \(L\) be the sum just constructed. By (6) and (9), every branch of
+\(d(FG_0+L)\) vanishes modulo \(p^r\). It remains to check that the correction did
+not cancel the required generator on the axis \(Y=1\).
+
+\step{Leading order on the axis.}Every correction from the second chart vanishes
+there because \(D_e\) contains \(Y-1\). In the first chart all \(j>0\) terms vanish
+for the same reason. Only \(j=0\) can matter. Here \(g_0(X)=G_0(X,1)\), whose
+reduction modulo \(p\) at the coarse depth has order \(s'<Q\). Consequently its
+coarse weight is at least \(\min(s',e')\). Including this weight in (10) yields
+\[
+ \rho_0\ge w+\min(s',e')-(r-1)e',\qquad
+ \alpha-(e+s')\ge (r-1)(e-e')+\min(s',e')-s'>0 .
+\]
+For the strict inequality use \(s'<Q\) and \(e\ge Q\).
+Modulo \(p\), the factor \((X^Q-1)(X-1)^{\alpha-Q}\) has order \(\alpha\) or vanishes.
+Thus the leading term at \(e+s'\) survives because
+\(F(X,1)=\Phi_q(X)\equiv(X-1)^e\bmod p\).
+
+This proves the extension property of page 3 by the induction on page 5. Equality
+holds in (4), and (5) gives (1) because equality also holds at the preceding depth.
+At \(r=1\) this recovers the rank argument of [1]. \(\square\)
+
+\sub{Limits of the proof}
+The main precision requirement is \(M\ge re\). We used only \(Q\) digits of
+primitive valuation for \(dG_0\), and the polynomial \(F\) supplies another \(M\).
+The desired primitive valuation before adding \(L\) is \(Q+re\).
+If \(M<re\), the initial error can enter before the correction on page 8 begins.
+
+
+For example, at \(p=3,k=5,r=4\), \(Q=81,\ e=162,\ M=594\), while \(re=648\).
+There is a gap of 54 in this estimate. The calculation leaves the equality undecided. A useful next test is whether allowing the first correction
+to depend on the full coarse generator can recover those 54 orders.
+
+At this first unresolved ternary board, the formula for \(m_2\) gives \(10\,572\)
+within the theorem. Extending (1) one more step predicts \(m_3=9\,348\).
+By (7) and equality at precisions 2 and 3, the rigorous conclusion here is
+\(m_3\ge9\,348\).
+
+\sub{A finite test for any given example}
+Even outside the proved range, (4) and (5) give a target image length. A computed
+length strictly above (7), at the first failing precision with smaller instances verified,
+would refute the conjecture. Comparison of the total rank or valuation alone cannot
+detect such a failure, since the algorithm imposes those conditions at the upper end.
+
+\newpage
+\head{10 \quad Verification and sources}\setlength{\parskip}{4pt}
+\step{The finite case for \(m_2\).}At \(p=2,k=4\) build all 384 lines on 256 points.
+Work modulo 8. Pivot on an odd entry, multiply its row by its inverse, and subtract
+multiples to zero the pivot column elsewhere. Discard the pivot row and column.
+When the remaining block is even, divide by two and halve the modulus. The three
+pivot counts are \(96,30,36\), as reproduced by \texttt{case16.py}. Each pivot splits
+off a unit and division lowers the remaining valuations by one. This proves the
+finite case by exact arithmetic.
+
+\sub{Independent matrix checks}
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rrrl}
+\toprule
+\(p\)&\(k\)&\(q\)& Multiplicities from the full incidence matrix, starting at \(m_0\)\\
+\midrule
+2&3&8&30, 6, 19, 6, 2, 1\\
+2&4&16&96, 30, 36, 64, 21, 6, 2, 1\\
+2&5&32&318, 132, 90, 168, 220, 66, 21, 6, 2, 1\\
+2&6&64&1086, 450, 450, 408, 618, 766, 222, 66, 21, 6, 2, 1\\
+2&7&128&3840, 1404, 2118, 1086, 2076, 2022, 2752, 768, 222, 66, 21, 6, 2, 1\\
+3&3&27&240, 168, 195, 108, 15, 3\\
+3&4&81&1782, 1014, 1410, 1509, 720, 108, 15, 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The evaluator agrees with all 15 direct profiles in the archive and with the formulas
+in [2, 3] at all 168 primes up to 1000. The latter tests compare expressions.
+The matrix programs perform elimination without using (1) or (3).
+For \(q=128\), the matrix has 24,576 rows and 16,384 columns.
+Agreement at these sizes does not settle the conjecture.
+
+\sub{References and provenance}
+{\small
+[1] \href{https://github.com/timsdsdio/affine-line-rank/blob/main/Affine-rank-proof.tex}{\emph{Affine line rank by cyclic differences}}, companion proof in
+\href{https://github.com/timsdsdio/affine-line-rank}{\texttt{timsdsdio/affine-line-rank}}.
+The present argument uses the same order of directions.
+
+[2] O. Babanskyy, \href{https://aixiv.online/abs/2609.03276}{\emph{Depth-Two Smith Profiles and Carry Geometry for Affine Hjelmslev--Radon Incidence}}, aiXiv:2609.03276v1, Theorem 7.1.
+
+[3] O. Babanskyy, \href{https://aixiv.online/abs/2609.03277}{\emph{Depth-Three Smith Profiles and Newton-Minor Geometry for Affine Hjelmslev--Radon Incidence}}, aiXiv:2609.03277v1, Theorems 2.3, 2.4 and 9.1.
+
+O. Babanskyy suggested investigating the first integral layer at arbitrary depth.
+This draft grew from that question and the earlier cyclic-difference calculation.
+ChatGPT developed the argument and wrote the draft and programs. The argument has
+had internal checks and awaits independent review. No Lean certification or priority
+claim is made.}
+\end{document}

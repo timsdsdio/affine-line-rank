@@ -1,0 +1,3 @@
+Matched all 15 direct profiles and their image lengths.
+Matched all depth-two and depth-three formulas for 168 primes through 1000.
+Matched the explicit m0 and m1 sums on 41 boards.
