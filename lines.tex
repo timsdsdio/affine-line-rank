@@ -1,0 +1,343 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,microtype}
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=0.96in,bottom=0.95in,headheight=23pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{152D42}
+\definecolor{sea}{HTML}{006562}
+\definecolor{slate}{HTML}{40586B}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={The p-rank of affine lines over the integers modulo a prime power},pdfauthor={timsdsdio}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}FINITE GEOMETRY\hspace{1.1em}/\hspace{1.1em}RESEARCH NOTE}
+\fancyhead[R]{\sffamily\small\color{slate}timsdsdio}
+\fancyfoot[L]{\sffamily\small\color{slate}Affine line incidence over prime-power rings}
+\fancyfoot[R]{\sffamily\small\color{slate}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .7pt\hfill}}
+\linespread{1.055}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.2em}
+\newcounter{headnum}
+\newcommand{\heading}[1]{\stepcounter{headnum}\pdfbookmark[1]{#1}{section\theheadnum}\par\addvspace{8pt}{\Large\sffamily\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}_t}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\raw}[1]{\langle #1\rangle_q}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\begin{document}
+\raggedbottom
+{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont The \(p\)-rank of affine lines over \(\Z/p^k\Z\)\par}
+{\large timsdsdio}\hspace{1.2em}{\sffamily\color{slate}December 2026}
+\par\medskip
+\lead{Abstract.}How many independent sums of point weights can one read from the
+affine lines in a plane over a prime-power ring? We give an exact floor sum for
+every prime and depth. The proof orders the directions so that each adds a
+known number of independent readings. It also gives a basis of line indicators
+and a membership test for their span in binomial coordinates.
+
+\heading{1\quad The plane formula}
+Fix a prime \(p\), an integer \(k\ge1\), \(q=p^k\) and \(R=\Z/q\Z\).
+A normal \(v=(a,b)\in R^2\) is primitive if at least one coordinate is a unit.
+We use one representative per class under unit scaling, namely
+\[
+ V=\{(1,a):a\in R\}\ \sqcup\ \{(b,1):b\in pR\},
+ \qquad D=|V|=(p+1)p^{k-1}.
+\]
+The \(qD\)-by-\(q^2\) matrix \(A\) has rows \((v,z)\in V\times R\), columns
+\((x,y)\in R^2\) and entries \(\mathbf 1_{\{ax+by=z\}}\).
+Write \(H\) for its row span over \(\F\), and \(s_+=\max(s,0)\).
+
+\lead{Theorem 1.}For \(0\le i<D\), define
+\begin{equation}\label{cost}
+ w_i=i+(p-1)\sum_{h=1}^{k-1}p^{h-1}
+        \left\lfloor\frac{i}{(p+1)p^{h-1}}\right\rfloor .
+\end{equation}
+Then
+\begin{equation}\label{main}
+ \boxed{\displaystyle\quad \dim H=\rank_{\F} A=\sum_{i=0}^{D-1}(q-w_i)_+ .\quad}
+\end{equation}
+For fixed \(p\) this is asymptotic to
+\(\dfrac{p+1}{2(p-1)}\dfrac{q^2}{k}\) as \(k\to\infty\).
+
+\lead{Example.}At \(q=8\) the first six directions already generate \(H\).
+The costs increase strictly, so the sum can stop at the first \(w_i\ge q\).
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{\quad}r@{}}
+\toprule
+Index \(i\)&0&1&2&3&4&5&6&\(7,\ldots,11\)\\
+\midrule
+Cost \(w_i\)&0&1&2&4&5&6&10&\(\ge11\)\\
+New dimensions&8&7&6&4&3&2&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rank is \(30\). For instance, starting at zero, take the first \(8,7,6,4,3,2\)
+intercepts in the respective directions
+\((1,0),(1,1),(0,1),(1,2),(1,3),(2,1)\). These 30 lines form a
+basis by Corollary~3. When \(k=1\), the sum in \eqref{cost} is empty and the
+rank reduces to \(p(p+1)/2\).
+
+\lead{Scope.}This is the affine plane matrix \(A(p^k,2)\) of Dvir [5].
+It addresses the plane case of the rank question in \L aba and Trainor [7].
+Section 4 treats their general membership question in the plane. The rank of
+the through-origin matrix, higher dimensions and integral Smith factors are
+separate problems.
+\newpage
+
+\heading{2\quad Restricting polynomials to directions}
+Write \(\raw{a}\) for the representative in \(\{0,\ldots,q-1\}\) and
+\(r_a(t)=(1+t)^{\raw{a}}-1\) over \(\F\). When used as exponents, elements
+of \(R\) always mean these representatives. Put
+\(\gamma_v(t)=(r_a(t),r_b(t))\) for \(v=(a,b)\).
+Encode point weights \(c_{xy}\in\F\) by
+\[
+ f(X,Y)=\sum_{x,y\in R}c_{xy}(1+X)^x(1+Y)^y .
+\]
+This is an invertible triangular change of basis in bidegrees below \(q\).
+Since \((1+t)^q=1+t^q\), substitution gives
+\begin{equation}\label{sub}
+ f(\gamma_v(t))\equiv\sum_{z\in R}
+ \left(\sum_{ax+by=z}c_{xy}\right)(1+t)^z\pmod{t^q}.
+\end{equation}
+The \(q\) powers on the right are a basis. Thus \(A\) has the rank of simultaneous
+restriction modulo \(t^q\). We may use all of \(\F[X,Y]\), since \(X^q,Y^q\)
+restrict to zero. More generally, for \(S\subseteq V\) and \(1\le m\le q\)
+let \(E_{S,m}\) restrict to the branches in \(S\) modulo \(t^m\). Its readings are
+the first \(m\) coefficients in \(t\), with point entries
+\(\binom{\raw{ax+by}}{j}\bmod p\) for \(0\le j<m\). Unit rescaling of a normal
+acts by the invertible substitution \(t\mapsto r_u(t)\) for a unit \(u\).
+
+\lead{Pairwise contact.}Use the following equation \(H_v\) and parameter \(L_v\).
+They satisfy \(H_v(\gamma_v)=0\) and \(L_v(\gamma_v)=t\) exactly.
+\[
+\begin{array}{c|cc}
+ v&H_v&L_v\\ \hline
+ (1,a)&Y-r_a(X)&X\\
+ (b,1),\ b\in pR&X-r_b(Y)&Y
+\end{array}
+\qquad
+ C(v,w):=\ord H_v(\gamma_w)=\gcd(q,\det(v,w)) \quad(v\ne w).
+\]
+Here the order is taken before truncation, with \(\ord 0=\infty\).
+In one chart, the difference of the two powers of \(1+t\) is, up to sign
+and a unit, \((1+t)^{p^e d}-1\) with \(p\nmid d\), where \(p^e d\)
+is the absolute slope difference. Frobenius gives order \(p^e\).
+Across charts the linear coefficient is \(1-ab\ne0\bmod p\).
+
+\lead{Lemma 2.}Order \(S\) by repeatedly choosing an unused \(v_i\) minimizing
+\(c_i=\sum_{\ell<i} C(v_\ell,v_i)\). Put \(P_i=\prod_{\ell<i} H_{v_\ell}\),
+with \(P_0=1\), and \(L_i=L_{v_i}\). A basis of the image of \(E_{S,m}\) is
+\begin{equation}\label{pivots}
+ E_{S,m}(P_i L_i^j),\qquad 0\le i<|S|,\quad 0\le j<m-c_i .
+\end{equation}
+In particular its rank is \(\sum_i(m-c_i)_+\).
+
+\lead{Proof.}The product \(P_i\) vanishes on all earlier branches. It has order
+\(c_i\) on \(v_i\) and at least that order on every later branch by the choice of
+\(v_i\). In a putative relation take the first block \(i\) with a nonzero coefficient.
+On \(v_i\) its terms have distinct orders \(c_i+j<m\) and later blocks vanish.
+The term of least order cannot cancel.
+
+For spanning, start with \(f_0=f\) and divide successively,
+\(f_i=g_i(L_i)+H_{v_i}f_{i+1}\). This is ordinary polynomial division in the
+other variable since \(H_{v_i}\) is monic and linear in it. Unwinding gives
+\(\sum_i P_i g_i(L_i)\) plus a multiple of \(P_{|S|}\) vanishing on every branch.
+Each \(L_i\) has order at least one on every branch, so terms with \(c_i+j\ge m\)
+vanish throughout. This proves the lemma. \hfill\(\square\)
+\newpage
+\heading{3\quad Ordering the directions}
+For \(0\le i<D\) write \(i=(p+1)d+r\), with \(0\le r\le p\), and set
+\begin{equation}\label{order}
+ v_i=\begin{cases}
+ (1,pd+r)&0\le r<p,\\
+ (pd,1)&r=p.
+ \end{cases}
+\end{equation}
+This passes once through \(V\). At level \(1\le h\le k\), two normals in the list
+represent the same projective class modulo \(p^h\) precisely when their indices
+agree modulo \(B_h=(p+1)p^{h-1}\). Indeed, the chart and residue determine
+\(r\), and the remaining digits give \(d\bmod p^{h-1}\).
+
+\lead{Proof of the rank formula.}For distinct normals with
+\(C(v,w)=p^e\), the two classes agree at exactly the levels \(1,\ldots,e\).
+Consequently
+\[
+ C(v,w)=1+(p-1)\sum_{h=1}^{k-1}p^{h-1}
+ \mathbf 1_{\{v,w\text{ agree at level }h\}} .
+\]
+Among the first \(i\) indices every class at level \(h\) occurs at least
+\(\lfloor i/B_h\rfloor\) times. The class of \(v_i\) occurs exactly that often,
+simultaneously at every level. Thus \eqref{order} is a minimizing order in
+Lemma 2 with \(c_i=w_i\). Taking \(m=q\) gives \eqref{main}. \hfill\(\square\)
+
+\lead{Corollary 3 (a basis of lines).}For any \(S\subseteq V\) in a minimizing
+order, retain \((q-c_i)_+\) lines of each normal \(v_i\), with intercepts
+\(a_i+b_i j\bmod q\) for \(0\le j<(q-c_i)_+\). Each start \(a_i\in R\)
+and unit step \(b_i\in R^\times\) may be chosen independently. These rows form
+a basis for the span of all lines with normals in \(S\).
+
+\lead{Proof.}Suppose the retained sums vanish. Induct on \(i\), assuming that
+all sums on earlier directions vanish. In the expansion \eqref{pivots} for
+\(m=q\), all earlier blocks then have zero coefficients, by the same
+least-order argument. Hence the current output in \eqref{sub} is divisible by
+\(t^{c_i}\), which proves vanishing at once if \(c_i\ge q\).
+
+If \(c_i=0\), all sums were retained. Otherwise set \(u=1+t\) and work in \(\F[u]/(u^q-1)\).
+Only \(c_i\) consecutive positions in the cyclic order of step \(b_i\) can
+carry nonzero coefficients of \(u^z\). Substitution \(u\mapsto u^{b_i^{-1}}\)
+followed by multiplication by a power of \(u\) moves these positions to
+\(0,\ldots,c_i-1\). Both operations preserve the ideal \((u-1)^{c_i}\).
+A polynomial of degree below \(c_i\) in that ideal is zero, since
+\(u^q-1=(u-1)^q\). This proves the induction. The selected rows have the same
+kernel as all the rows and their number equals the rank. \hfill\(\square\)
+
+\lead{Proof of the asymptotic.}Set \(\alpha=(p-1)/(p+1)\), \(a_s=1+\alpha s\)
+and \(s=k-\lceil 2\log_p k\rceil\) for sufficiently large \(k\). Keeping \(s\)
+levels and bounding each floor error by one gives
+\[
+ a_s i-(p^s-1)\ \le\ w_i\ \le\ a_{k-1}i.
+\]
+For \(Q,a>0\) with \(Q/a<D\), integral comparison gives
+\(\sum_{i=0}^{D-1}(Q-ai)_+=Q^2/(2a)+O(Q)\).
+Apply this below with \((Q,a)=(q,a_{k-1})\) and above with
+\((q+p^s-1,a_s)\). Both slopes are asymptotic to \(\alpha k\) and
+\(p^s\le q/k^2\), so both sums are asymptotic to \(q^2/(2\alpha k)\).
+\hfill\(\square\)
+
+\newpage
+\heading{4\quad Which functions belong to the line span?}
+Use the order \eqref{order} and the \(P_i,L_i\) of Lemma 2. For
+\(1\le s\le q\), let \(\B_{<s}\) denote the \(\F\)-span of
+\(\binom{x}{a}\binom{y}{b}\) with \(a,b\ge0\) and \(a+b<s\). Binomial values
+are computed in the integers on the chosen representatives, then reduced modulo
+\(p\). These functions are independent by triangularity. Their degree here is
+the sum of the two lower indices.
+
+\lead{Theorem 4.}We have \(H\subseteq\B_{<q}\). Given
+\[
+ g(x,y)=\sum_{a+b<q}g_{ab}\binom{x}{a}\binom{y}{b},
+ \qquad
+ \lambda_g(F)=\sum_{a+b<q}g_{ab}[X^aY^b]F ,
+\]
+membership is characterized by the following independent linear tests.
+\begin{equation}\label{member}
+ g\in H\quad\Longleftrightarrow\quad
+ \lambda_g(P_i L_i^j)=0
+ \quad\text{for all } i,j\ge0\text{ with } i+j<q\le w_i+j.
+\end{equation}
+In particular,
+\begin{equation}\label{filtration}
+ \dim(H\cap\B_{<s})=\sum_{i=0}^{s-1}\min\{s-i,(q-w_i)_+\}.
+\end{equation}
+
+\lead{Proof.}Put \(\m=(X,Y)\) and \(\A=\F[X,Y]/\m^q\).
+Restriction modulo \(t^q\) in Section 2 factors through \(\A\), since both
+coordinates of every branch vanish at zero. The map from point weights onto
+\(\A\) is surjective by the triangular change of basis. Each functional on
+\(\A\) pulls back to a unique function in \(\B_{<q}\), since
+\[
+ \lambda_g(f)=\sum_{x,y\in R} c_{xy}g(x,y).
+\]
+By \eqref{sub}, the row span corresponds exactly to the functionals on \(\A\)
+annihilating the kernel of the induced restriction map. This also gives
+\(H\subseteq\B_{<q}\).
+
+The products \(P_iL_i^j\) with \(i+j<q\) are a basis of \(\A\).
+Indeed, the divisions in Lemma 2 span it with these products, because
+\(P_iL_i^j\in\m^{i+j}\) and \(P_D\in\m^D\) with \(D\ge q\). There are
+\(q(q+1)/2=\dim\A\) such products. Since \(w_i\ge i\), the surviving products
+from \eqref{pivots} all occur in this basis. The others restrict to zero, so
+they form a kernel basis. Dualizing gives \eqref{member}, including independence.
+
+For degree below \(s\), the functional must also vanish on \(\m^s/\m^q\).
+Those basis products with \(i+j\ge s\) span this subspace by inclusion and
+dimension. Together with the kernel basis they leave exactly the free coordinates
+with \(i+j<s\) and \(w_i+j<q\). Counting them gives \eqref{filtration}.
+\hfill\(\square\)
+
+\lead{Computing the coefficients.}If the input is a table of values, recover
+\(g_{ab}\) by applying \(a\) forward differences in \(x\) and \(b\) in \(y\)
+at the origin. This follows from Pascal's identity. For an arbitrary function,
+first check that the coefficients with \(0\le a,b<q\) and \(a+b\ge q\) vanish.
+
+\lead{Two examples.}For \(q=4\) the only test is \(P_3=Y(Y-X)X\),
+so the criterion reads \(g_{12}=g_{21}\) in \(\mathbb F_2\).
+At \(q=8\), \(\dim(H\cap\B_{<4})=10\), whereas
+\(\rank E_{V,4}=4+3+2=9\). The former uses all line combinations of low
+degree. The latter uses only the first four binomial readings per direction.
+\newpage
+\linespread{1.00}\selectfont
+\heading{5\quad Prior work and verification}
+\lead{The incidence problem.}\L aba and Trainor [7, introduction] ask about the
+rank of point--hyperplane incidence and how to recognize hyperplane functions
+among generalized polynomials. Repeated rows for unit multiples have no effect
+on the rank. Even allowing a nonzero imprimitive normal \(p^e v\) with \(v\)
+primitive adds only the sum of the rows for \(v\) over the solutions of
+\(p^e z'=z\). Theorem 4 provides explicit tests in dimension two. The
+sufficiency of the specific fan and difference tests in [7, \S9.1] is a
+separate question.
+
+For \(n=2\), Dvir's upper bound [5, Theorem 1.2] has order \(q^2/k\) along
+\(k=(p^{s+1}-1)/(p-1)\). Theorem 1 gives the leading constant through all
+depths. Babanskyy's preprints [1, \S6] and [2, \S3] give stronger Smith
+information at depths two and three, respectively. Their modular calculations
+also use augmentation variables and branch equations. In that language,
+Lemma 2 counts the surviving independent terms directly at arbitrary depth.
+
+\lead{Interpolation.}Dhar [4, \S3 and Appendix A], building on Arsovski,
+uses a coefficient matrix of powers of a formal variable and computes related
+Vandermonde orders for a single list of nodes. Lemma 2 also has a \(P\)-ordering
+interpretation [3]. Over \(\mathbb F_{p^2}\), take
+\(T=X+\alpha Y\) with \(\alpha\notin\F\). Every branch is a graph
+\(Y=y_v(T)\) since \(a+\alpha b\ne0\). The orders of \(y_v-y_w\) equal
+\(C(v,w)\) by a change of parameter and a unit factor. This turns the
+dimension count into Newton interpolation over
+\(\mathbb F_{p^2}[T]/(T^m)\).
+The shuffle \eqref{order} occurs, with coordinates exchanged, in Johnson and
+Patterson [6, Proposition 10]. Their pair cost is the determinant valuation
+\(e\). Here the contact is \(p^e\). The same order minimizes both costs
+level by level. No priority claim is made.
+
+\lead{Computations.}Direct elimination over \(\mathbb F_2\) gives rank
+\(49{,}152\) for the full \(393{,}216\)-by-\(262{,}144\) matrix at \(q=512\).
+A separate check using translation orbits agrees and gives \(175{,}872\) at
+\(q=1024\). Direct elimination over \(\mathbb F_3\) gives \(13{,}122\) at \(q=243\).
+The supplement tests all direction subsets and common cutoffs for \(q=4,8\),
+checks \eqref{member} and \eqref{filtration} at seven sizes, and compares
+\eqref{main} with [1,2] at every prime below 100. The proof is independent
+of these calculations.
+
+\lead{Provenance.}This question arose in the author's study of information
+recovered by linear observations. OpenAI's ChatGPT carried out much of the mathematical
+development, including derivation of the formula and proofs. It also developed
+and ran the verification code, searched the literature, and drafted and revised
+this note. The work has not undergone external peer review.
+
+\medskip
+{\sffamily\large\bfseries\color{ink}References\par}
+\begingroup\small
+\setlength{\parskip}{3pt}
+\newcommand{\refentry}[2]{\par\hangindent=1.65em\noindent\makebox[1.65em][l]{[#1]}#2}
+\refentry{1}{O. Babanskyy, \emph{Depth-Two Smith Profiles and Carry Geometry for Affine
+Hjelmslev--Radon Incidence}. Preprint, 2026. \href{https://aixiv.online/abs/2609.03276}{aiXiv 2609.03276}.}
+\refentry{2}{O. Babanskyy, \emph{Depth-Three Smith Profiles and Newton-Minor Geometry for Affine
+Hjelmslev--Radon Incidence}. Preprint, 2026. \href{https://aixiv.online/abs/2609.03277}{aiXiv 2609.03277}.}
+\refentry{3}{M. Bhargava, \emph{\(P\)-orderings and polynomial functions on arbitrary subsets of Dedekind rings}.
+\href{https://doi.org/10.1515/crll.1997.490.101}{J. Reine Angew. Math. 490 (1997)}.}
+\refentry{4}{M. Dhar, \emph{The Kakeya Set conjecture over \(\Z/N\Z\) for general \(N\)}.
+\href{https://arxiv.org/abs/2110.14889}{Adv. Comb. (2024), paper 2}.}
+\refentry{5}{Z. Dvir, \emph{Rank of incidence matrices over integers modulo a prime power}.
+Preprint, 2026. \href{https://arxiv.org/abs/2604.25822}{arXiv 2604.25822}.}
+\refentry{6}{K. Johnson and D. Patterson, \emph{Projective \(p\)-orderings and homogeneous integer-valued polynomials}.
+\href{https://math.colgate.edu/~integers/l21/l21.pdf}{Integers 11 (2011), A21}.}
+\refentry{7}{I. \L aba and C. Trainor, \emph{Generalized polynomials and hyperplane functions in
+\((\Z/p^k\Z)^n\)}. \href{https://doi.org/10.5070/C65165028}{Combinatorial Theory 5 (2025), no. 1, paper 17}.}
+\endgroup
+\end{document}

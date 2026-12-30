@@ -1,0 +1,9 @@
+intersection[t-1] = dim(H intersect B_{<t}), t = 1,...,q
+q=2  lines=6  rank=3  tests=0  intersection=[1, 3]
+q=3  lines=12  rank=6  tests=0  intersection=[1, 3, 6]
+q=4  lines=24  rank=9  tests=1  intersection=[1, 3, 6, 9]
+q=5  lines=30  rank=15  tests=0  intersection=[1, 3, 6, 10, 15]
+q=8  lines=96  rank=30  tests=6  intersection=[1, 3, 6, 10, 15, 21, 27, 30]
+q=9  lines=108  rank=36  tests=9  intersection=[1, 3, 6, 10, 15, 21, 28, 32, 36]
+q=16  lines=384  rank=96  tests=40  intersection=[1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 75, 81, 87, 93, 96]
+All checks passed.

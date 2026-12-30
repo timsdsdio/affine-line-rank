@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.exe
+/lines.pdf
+/rank_binary
+/rank_ternary
+/orbit/orbit_rank
+/actual*
+.DS_Store

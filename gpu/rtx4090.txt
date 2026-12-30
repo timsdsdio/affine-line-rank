@@ -1,0 +1,15 @@
+NVIDIA GeForce RTX 4090 PyTorch 2.7.1+cu128 CUDA 12.8
+q=8 verified 96 rows and 768 ones
+RESULT q=8 rows=96 columns=64 rank=30 seconds=0.187 residual=0
+q=16 verified 384 rows and 6144 ones
+RESULT q=16 rows=384 columns=256 rank=96 seconds=0.001 residual=0
+q=32 verified 1536 rows and 49152 ones
+RESULT q=32 rows=1536 columns=1024 rank=318 seconds=0.002 residual=0
+q=64 verified 6144 rows and 393216 ones
+RESULT q=64 rows=6144 columns=4096 rank=1086 seconds=0.015 residual=0
+q=128 verified 24576 rows and 3145728 ones
+RESULT q=128 rows=24576 columns=16384 rank=3840 seconds=0.064 residual=0
+q=256 verified 98304 rows and 25165824 ones
+RESULT q=256 rows=98304 columns=65536 rank=13824 seconds=1.017 residual=0
+q=512 verified 393216 rows and 201326592 ones
+RESULT q=512 rows=393216 columns=262144 rank=49152 seconds=39.829 residual=0
