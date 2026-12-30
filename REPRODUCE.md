@@ -1,6 +1,26 @@
-# Reproduce the calculations
+# Reproduce the results
 
 Run these commands from the repository root. The PDF contains the proof. Each elimination program determines a rank using incidences, independently of the formula. The comparison script checks saved outputs. It does not rerun expensive calculations.
+
+## Lean verification
+
+For a quick review, read [the standalone statement](Audit.lean) and open a [verification run](https://github.com/timsdsdio/affine-line-rank/actions/workflows/lean.yml) for the same commit. The `proof` job prints the dependencies of both theorem statements and replays the compiled project declarations through the Lean kernel.
+
+For a local check, install [Elan](https://github.com/leanprover/elan), Git and Bash. From a fresh clone, run
+
+```sh
+bash verify-lean.sh
+```
+
+The script uses Lean 4.28.0 and the Mathlib revision in [lake-manifest.json](lake-manifest.json). Allow network access and several GB for dependencies on the first run. Later runs can use `bash verify-lean.sh --offline` with those dependencies installed. No GPU or Python environment is required.
+
+1. [Basic](AffineRank/Basic.lean) defines the two moduli, normal order, translations and line sums.
+2. [Cyclic](AffineRank/Cyclic.lean) and [Filters](AffineRank/Filters.lean) compute the rank and kernel of products of differences. [Ordering](AffineRank/Ordering.lean) computes their costs.
+3. [Fibers](AffineRank/Fibers.lean) identifies the kernel of each line-sum block. [Projection](AffineRank/Projection.lean) proves the simultaneous correction and sums the rank contributions.
+4. [Charts](AffineRank/Charts.lean) proves coverage of the normalized rows. [AffineRank.lean](AffineRank.lean) identifies the kernel of the explicit matrix with that of the ordered blocks.
+5. [Audit.lean](Audit.lean) requires the theorem to fit a second statement written directly in Mathlib vocabulary. In the sum, index `h = 0` corresponds to the paper's first level, and natural number subtraction truncates at zero. It checks ranks 30 and 36 at moduli 8 and 9. Any axiom outside `propext`, `Classical.choice` and `Quot.sound` fails the audit.
+
+To also replay the imported declarations into a fresh environment, run `lake env leanchecker --fresh AffineRank`. This takes longer than the default project replay.
 
 ## Portable checks
 

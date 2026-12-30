@@ -10,3 +10,5 @@ __pycache__/
 /orbit/orbit_rank
 /actual*
 .DS_Store
+
+/.lake/

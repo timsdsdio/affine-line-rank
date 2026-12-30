@@ -1,0 +1,92 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,microtype}
+\usepackage[letterpaper,left=0.84in,right=0.84in,top=0.72in,bottom=0.66in]{geometry}
+\definecolor{ink}{HTML}{152D42}
+\definecolor{sea}{HTML}{006562}
+\definecolor{slate}{HTML}{40586B}
+\usepackage[colorlinks,urlcolor=sea,pdftitle={Affine line rank by cyclic differences},pdfauthor={timsdsdio}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\linespread{1.012}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+{\sffamily\small\color{slate}FINITE GEOMETRY\hfill COMPANION PROOF\enspace / \enspace THEOREM 1, EXACT RANK}\par
+{\color{sea}\hrule height .75pt}\vspace{5pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont Affine line rank by cyclic differences\par}
+Fix a prime \(p\), \(k\ge1\), \(q=p^k\), \(R=\Z/q\Z\) and \(D=(p+1)p^{k-1}\). Use the normals \((1,a)\) for
+\(a\in R\) and \((b,1)\) for \(b\in pR\), one per primitive normal up to unit scaling. For point weights
+\(f\in\F^{R^2}\), let \(Af=(A_i f)_{0\le i<D}\) with \((A_i f)(z)=\sum_{x:\,v_i\cdot x=z}f(x)\) for \(z\in R\).
+Write \(s_+=\max(s,0)\) and \(B_h=(p+1)p^{h-1}\). We claim
+\[
+\color{ink}
+\boxed{\displaystyle\quad \rank_{\F} A=\sum_{i=0}^{D-1}(q-w_i)_+,\qquad
+w_i=i+(p-1)\sum_{h=1}^{k-1}p^{h-1}\left\lfloor i/B_h\right\rfloor .\quad}
+\]
+\lead{Idea.}Subtracting a translate along a line erases that direction's sums. The determinant
+tells us how far the same translation shifts the sums in every other direction. We order the
+directions so that the resulting loss of rank can be computed at each step.
+
+\par\smallskip
+\lead{1\quad Cyclic differences.}On \(E=\F^R\), let \(S\) shift point masses by \(+1\) and \(N=S-I\).
+Then \(N^q=S^q-I=0\) by Frobenius. Only constants lie in \(\ker N\), so successive ranks of
+\(N^r\) fall by at most one. They go from \(q\) to zero in \(q\) steps, hence \(\rank N^r=(q-r)_+\).
+
+For \(d\in R\) put \(g=\gcd(q,d)\) using any representative. Each of \(S^d,S^g\) is a power of the
+other, so \(\im(S^d-I)=\im(S^g-I)=\im N^g\), since \(g\) is a power of \(p\). Thus any product
+\(P\) of these differences, with corresponding \(g\)'s summing to \(c\), satisfies
+\[
+ P(\im N^r)=\im N^{c+r},\qquad \ker P=\im N^{(q-c)_+}.
+\]
+The first identity follows by commuting each factor with \(N\). For the second, the first gives
+containment of the right side in the kernel, and both have dimension \(\min(c,q)\).
+
+\par\smallskip
+\lead{2\quad Order the normals.}For \(i=(p+1)m+s\), \(0\le s\le p\), take \(v_i=(1,pm+s)\) if
+\(s<p\) and \(v_i=(pm,1)\) otherwise. Put \(d_{\ell j}=\det(v_\ell,v_j)\). For \(1\le h\le k\),
+\(p^h\mid d_{\ell j}\) exactly when \(\ell\equiv j\pmod{B_h}\). Indeed, within a chart the slopes
+must agree modulo \(p^h\), and across charts the determinant is a unit. Hence for \(j\ge i\),
+\[
+ c_{ij}:=\sum_{\ell<i}\gcd(q,d_{\ell j})
+ = i+(p-1)\sum_{h=1}^{k-1}p^{h-1}\#\{\ell<i:\ell\equiv j\bmod B_h\}\ \ge\ w_i.
+\]
+Each residue occurs at least \(\lfloor i/B_h\rfloor\) times among \(0,\ldots,i-1\). The residue of \(i\)
+occurs exactly that often, so \(c_{ii}=w_i\).
+
+\par\smallskip
+\lead{3\quad Remove one direction.}For \(v_i=(a_i,b_i)\) let \(H_i\) translate point masses by
+\((-b_i,a_i)\) and subtract the identity. The translation cycles through each fiber of \(v_i\cdot x\),
+so its differences span the weights of sum zero on each fiber. Thus \(\im H_i=\ker A_i\).
+Also \(A_j H_\ell=(S^{d_{\ell j}}-I)A_j\). Put \(P_i=\prod_{\ell<i} H_\ell\) and \(W_i=\im(A P_i)\).
+
+Blocks before \(i\) vanish on \(W_i\). Projection \(\pi_i\) onto block \(i\) sends \(W_i\) onto
+\(\im N^{w_i}\) by steps 1 and 2 and surjectivity of \(A_i\). Its rank is \(r_i=(q-w_i)_+\).
+
+\textbf{Why is \(\ker(\pi_i|_{W_i})=W_{i+1}\)?} One inclusion follows from \(P_{i+1}=P_i H_i\) and
+\(A_i H_i=0\), since translations commute. For the reverse inclusion, suppose
+\(y=A P_i f\) has \(y_i=0\). Then \(A_i f\in\im N^{r_i}\). Choose \(u\) with \(v_i\cdot u=1\)
+and define \(L:E\to\F^{R^2}\) on point masses by \(L\delta_z=\delta_{zu}\). Then \(A_i L=I\).
+A unit step in \(z\) shifts block \(j\) by \(v_j\cdot u\), so
+\[
+ A_j L N^{r_i}=(S^{v_j\cdot u}-I)^{r_i}A_j L,\qquad
+ \im(A_j L N^{r_i})\subseteq\im N^{r_i}.
+\]
+Thus \(A P_i L A_i f=0\), since \(c_{ij}+r_i\ge q\) for every \(j\ge i\).
+Replacing \(f\) by \(f-L A_i f\in\ker A_i=\im H_i\) preserves \(y\), so \(y\in W_{i+1}\).
+
+
+Now \(\dim W_i-\dim W_{i+1}=r_i\). Summing from \(W_0=\im A\) to \(W_D=0\) proves the claim.\hfill \(\square\)
+\par\smallskip
+\lead{Example.}At \(q=8\), the successive dimensions of \(W_i\) are \(30,22,15,9,5,2,0\), then zero
+through \(i=12\). The six positive rank contributions are \(8,7,6,4,3,2\).
+\vfill
+{\color{sea}\hrule height .65pt}
+{\sffamily\footnotesize\color{slate}\href{https://github.com/timsdsdio/affine-line-rank}{timsdsdio / affine-line-rank}\hfill AI-assisted derivation\enspace\(\cdot\)\enspace Informal proof\enspace\(\cdot\)\enspace Review draft}
+\end{document}

@@ -2,7 +2,7 @@
 
 **timsdsdio** · Research note · December 2026
 
-[Read the five-page note](Line-rank.pdf) · [LaTeX source](lines.tex) · [Reproduce the checks](REPRODUCE.md)
+[One-page proof](Affine-rank-proof.pdf) · [Lean statement](Audit.lean) · [Verification runs](https://github.com/timsdsdio/affine-line-rank/actions/workflows/lean.yml) · [Full paper](Line-rank.pdf) · [Reproduce](REPRODUCE.md)
 
 Place a weight in the prime field on every point of a square grid with coordinates modulo $q=p^k$. For each primitive normal $(a,b)$ and each intercept $z$, read the sum on the line $ax+by=z$. How many independent sums do all the lines provide?
 
@@ -33,7 +33,15 @@ python3 plane_rank.py 2 10
 
 These commands return 30, 49152 and 175872, respectively. The inputs are the prime and the depth.
 
-## What the argument does
+## Check the exact rank theorem
+
+**Lean verifies the displayed rank formula for every prime and positive depth.** The [statement in Audit.lean](Audit.lean) writes out the matrix and sum in Mathlib terms. The single proof term immediately below it is the [main theorem](AffineRank.lean). The build also checks that the proof uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+The [one-page proof](Affine-rank-proof.pdf) follows the formal argument. Subtracting a translate along a line erases all sums in that direction. The key step is [`pick_kernel`](AffineRank/Projection.lean), which shows that every remaining output with a zero block in that direction can be obtained this way. Rank-nullity then counts exactly what each direction contributes.
+
+The asymptotic estimate, the line basis and the membership test are separate results in the [five-page note](Line-rank.pdf). They are outside the Lean proof. [One-page source](Affine-rank-proof.tex) · [Paper source](lines.tex) · [Verification instructions](REPRODUCE.md#lean-verification)
+
+## What the paper proves
 
 - **Lemma 2** turns each direction into a polynomial curve. Two curves agree initially to an order given by the greatest common divisor of the determinant of their normals and $q$. Successive division proves exactly which coefficients add independent readings, even for subsets of directions.
 - **Theorem 1 and Corollary 3** give the count and a basis made from actual lines. The intercepts for each selected direction can start anywhere and advance by any unit step.
@@ -63,4 +71,4 @@ This argument concerns the affine plane and rank modulo $p$. Higher dimensions, 
 
 ## Provenance
 
-This question arose from studying how much information families of linear observations recover. OpenAI’s ChatGPT carried out much of the mathematical development, including derivation of the formula and proofs. It also wrote and ran the verification programs, searched the literature, and drafted and revised the note. Finite checks support the argument. The proof does not depend on them.
+This question arose from studying how much information families of linear observations recover. OpenAI’s ChatGPT carried out much of the mathematical development, including derivation of the formula and proofs. It also wrote the Lean formalization, wrote and ran the verification programs, searched the literature, and drafted and revised the note. Finite checks support the argument. The proof does not depend on them.
