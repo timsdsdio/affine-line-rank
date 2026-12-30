@@ -1,5 +1,7 @@
 # Smith layers of affine line sums
 
+> **Earlier draft.** The [new all-depth draft](duality/) addresses the cases left open here. See the [PDF](duality/Affine-Smith-duality.pdf) and [scope of the Lean verification](../SmithProfile/). The text below describes the earlier argument.
+
 [Read the draft](Affine-Smith-profile.pdf) or inspect the [LaTeX source](affine-smith.tex). This directory includes the exact-integer evaluator, direct matrix programs and recorded numerical checks. The draft awaits independent review.
 
 ## What the formulas say

@@ -1,0 +1,10 @@
+Verified all 972 directions at r=5
+Verified all 972 directions at r=4
+Verified all 972 directions at r=3
+Verified all 972 directions at r=2
+Verified all 972 directions at r=1
+mod 3  length 98010  cumulative 98010  m_0 = 98010
+mod 9  length 264222  cumulative 166212  m_1 = 68202
+mod 27  length 502200  cumulative 237978  m_2 = 71766
+mod 81  length 826890  cumulative 324690  m_3 = 86712
+mod 243  length 1215198  cumulative 388308  m_4 = 63618

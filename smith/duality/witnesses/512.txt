@@ -1,0 +1,16 @@
+Verified all 768 directions at r=8
+Verified all 768 directions at r=7
+Verified all 768 directions at r=6
+Verified all 768 directions at r=5
+Verified all 768 directions at r=4
+Verified all 768 directions at r=3
+Verified all 768 directions at r=2
+Verified all 768 directions at r=1
+mod 2  length 49152  cumulative 49152  m_0 = 49152
+mod 4  length 115968  cumulative 66816  m_1 = 17664
+mod 8  length 208128  cumulative 92160  m_2 = 25344
+mod 16  length 328572  cumulative 120444  m_3 = 28284
+mod 32  length 462654  cumulative 134082  m_4 = 13638
+mod 64  length 622398  cumulative 159744  m_5 = 25662
+mod 128  length 811098  cumulative 188700  m_6 = 28956
+mod 256  length 1024092  cumulative 212994  m_7 = 24294

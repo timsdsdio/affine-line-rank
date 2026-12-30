@@ -1,0 +1,5 @@
+h=3 Q=8 i_*=6: passed paired lifts and 140 sums
+h=4 Q=16 i_*=11: passed paired lifts and 960 sums
+h=5 Q=32 i_*=18: passed paired lifts and 6080 sums
+h=6 Q=64 i_*=30: passed paired lifts and 39680 sums
+h=7 Q=128 i_*=48: passed paired lifts and 250880 sums

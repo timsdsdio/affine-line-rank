@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline';">
+<title>The Smith profile of affine line sums • Interactive research draft</title>
+<style>
+:root{--ink:#172f46;--sea:#00635b;--mint:#dcefe9;--line:#d8e1df;--muted:#526675;--gold:#bc8125;--cream:#fff3d9;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f3;color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1230px;margin:auto;padding:28px 36px 22px}
+header,.controls,.barhead,.nav,.spread,footer{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}
+header{border-bottom:1px solid #c8d5d1;padding-bottom:17px}
+.brand,.tag,.eyebrow,.mini,.barhead,.summary dt{font-size:12px;font-weight:700;letter-spacing:.115em;text-transform:uppercase}
+.brand{color:var(--sea);display:flex;align-items:center;gap:12px}
+.tag{color:#84560b;background:var(--cream);border:1px solid #ebd9ae;padding:5px 10px;border-radius:4px}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,.serif,.formula{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.1rem,4.4vw,3.5rem);letter-spacing:-.035em;margin:23px 0 10px}
+h2{font-size:clamp(1.6rem,3vw,2rem);letter-spacing:-.025em}
+.intro{max-width:900px;text-wrap:pretty;font-size:17px}
+p{line-height:1.5}
+i,sub,sup{font-family:Georgia,serif}
+sup,sub{font-size:.75em;line-height:0}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #b1c5c1;border-radius:6px;cursor:pointer;padding:7px 12px;min-height:38px}
+button:enabled:hover,select:hover{border-color:var(--sea);background:#eaf5f2}
+button:disabled{opacity:.37;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.controls{margin:22px 0;background:var(--ink);color:white;border-radius:10px;padding:16px 22px;gap:14px 26px}
+.controls label{font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
+.controls select{font-size:16px;color:var(--ink);border:none;min-width:68px}
+.summary{flex:1;display:flex;gap:12px 28px;border-left:1px solid #526879;padding-left:25px;flex-wrap:wrap}
+.summary dt{color:#b1dcd3;font-size:11px}
+.summary dd{font-size:19px;font-weight:550}
+button#reset{background:transparent;border:1px solid #718492;color:#fff;font-size:14px}
+button#reset:hover{background:#284761}
+.grid{display:grid;grid-template-columns: .88fr 1.12fr;align-items:start;gap:20px}
+.card{background:white;border:1px solid var(--line);border-radius:11px;padding:24px;min-width:0;overflow-wrap:anywhere}
+.stack{display:grid;gap:20px;min-width:0}
+.eyebrow{margin-bottom:7px;color:var(--sea)}
+.muted,.mini,.barhead,.small,footer{color:var(--muted)}
+.small,footer{font-size:14px}
+.caption{margin:8px 0 15px}
+.barhead,.mini{font-size:11px}
+.barhead{padding:0 10px 7px;gap:6px}
+#scale{border:0;background:none;color:var(--sea);font-size:13px;font-weight:600;padding:4px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.bar{display:grid;align-items:center;grid-template-columns:27px minmax(14px,1fr) var(--num);width:100%;background:transparent;gap:8px;color:var(--ink);border:1px solid transparent;padding:6px 9px;text-align:right;font-size:15px;line-height:1.25}
+.bar>span:first-child{text-align:left;color:var(--muted)}
+.track{height:14px;background:#eff3f2;border-radius:2px;display:block}
+.fill{height:100%;display:block;border-radius:2px;background:#168176}
+.bar[aria-pressed=true]{background:var(--cream);border-color:#eacb90;font-weight:700}
+.bar[aria-pressed=true] .fill{background:var(--gold)}
+.bar[aria-pressed=true] .track{background:#f7e7c6}
+.bar[aria-pressed=true]>span:first-child{color:#7b5007}
+#bars{display:grid;grid-template-columns:1fr;max-height:617px;overflow:auto;scrollbar-width:thin;padding:4px;margin:-4px;overscroll-behavior:contain}
+#bars:focus-within{scroll-padding:5px}
+.total>span{min-width:0}.total{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:3px 18px;justify-content:space-between;padding:12px 10px 0;margin-top:9px;font-weight:650}
+.legend{margin-top:12px;font-size:13px;color:var(--muted)}
+.nav{gap:6px}
+.nav button{min-width:40px;padding:4px;font-size:18px}
+.nav select{font-size:15px;min-width:65px}
+.result{margin:9px 0 6px;letter-spacing:-.02em;font-size:clamp(1.9rem,3.5vw,2.6rem);color:var(--sea)}
+.result.long{font-size:23px}
+.section{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+h3{font-size:18px;line-height:1.25;margin-bottom:7px}
+.formula{font-size:21px;padding:14px;background:#eff7f4;color:var(--sea);border-radius:5px;line-height:1.5;margin:12px 0}
+.formula>div{margin-top:3px}
+.pieces{margin:13px 0}
+.piece,.cols{display:grid;grid-template-columns:.85fr 1fr 1.6fr;gap:8px;text-align:right;align-items:center}
+.piece>span:first-child,.cols>span:first-child{text-align:left}
+.cols{padding:0 12px 5px 11px}
+.piece{padding:7px 11px;width:100%;border-color:transparent;border-radius:4px}
+.piece[aria-pressed=true]{color:var(--sea);background:var(--mint);border-color:#97c9bc;font-weight:650}
+.piece .serif{font-size:19px}
+#triangle{display:block;width:100%;height:auto;max-height:174px;overflow:visible;margin:6px 0 4px}
+#direction{width:100%;accent-color:var(--sea);cursor:pointer;margin:0;min-height:26px}
+#probe{font-size:14px;background:#fff5e0;padding:10px;border-left:3px solid #d29c43;border-radius:3px}
+#window{font-size:14px;margin:6px 0}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+summary{font-weight:600;color:var(--sea);cursor:pointer;font-size:14px}
+details p{margin-top:8px}
+#digits .caption{margin-bottom:12px}
+table{overflow-wrap:anywhere;border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;vertical-align:top;border-bottom:1px solid var(--line);padding:7px 4px}
+th{font-weight:600;color:var(--muted);font-size:13px}
+th:first-child,td:first-child{text-align:left}
+tr.hot{background:#edf7f4;color:var(--sea);font-weight:600}
+#digitmath{font-size:19px}
+footer{padding:17px 0 5px;align-items:baseline}
+footer p{flex:1 1 520px}
+#download{font-size:14px;color:var(--sea);font-weight:600}
+.jump{display:none}
+@media(max-width:960px){
+main{padding:22px 20px}.card{padding:17px}.grid,.stack{gap:14px}.grid{grid-template-columns:.91fr 1.09fr}.controls{gap:12px 16px;padding:14px}.summary{gap:10px 15px;padding-left:15px}.summary dd{font-size:16px}.spread{gap:8px}.bar{padding-inline:7px}
+}
+@media(max-width:760px){
+main{padding:18px 13px}.grid{display:flex;flex-direction:column;align-items:stretch}.stack{display:contents}#digits{order:3}.brand,.tag{font-size:10px}.brand{gap:7px}.tag{padding:4px 6px}header{gap:6px;padding-bottom:10px}h1{margin-top:17px}.intro{font-size:15px}.controls{gap:12px;margin:16px 0;justify-content:flex-start}.controls label{display:grid;gap:3px;flex:1}.controls select{width:100%}#reset{align-self:flex-end}.summary{order:1;flex-basis:100%;border-left:0;padding:11px 0 0;border-top:1px solid #526879;justify-content:space-between;gap:8px}.summary dt{font-size:10px}.summary dd{font-size:15px}.jump{display:block;color:var(--sea);font-weight:600;font-size:14px;padding-top:10px;text-underline-offset:4px}#bars{max-height:310px}.card{scroll-margin-top:12px}.nav{gap:4px}.nav button{min-width:35px}.nav select{min-width:55px;padding:6px}.small{font-size:14px}.bar{font-size:14px}
+}
+@media(max-width:390px){.card{padding:14px}.summary dd{font-size:14px}.bar{grid-template-columns:20px minmax(12px,1fr) var(--num);gap:4px}.mini,.barhead{font-size:10px}.brand{letter-spacing:.08em}.nav{gap:3px}.nav button{min-width:32px}.spread h2{font-size:23px}}
+@media print{main{padding:0}.controls{color:var(--ink);background:white;border:1px solid #eee}.summary dt{color:var(--muted)}#bars{max-height:none}#download,#reset,.jump,.nav,#scale{display:none}body{background:white;print-color-adjust:exact}.card{break-inside:avoid}.grid{display:block}.stack{display:contents}.card{margin-bottom:15px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path fill="#00635b" d="M0 0h24v5H0zm0 8h15v5H0zm0 16h9v4H0z"/><path fill="#bc8125" d="M0 16h32v5H0z"/></svg>Affine line sums</div><span class="tag">Research draft</span></header>
+<h1>Reading the Smith profile</h1>
+<p class="intro">On a <i>q</i> × <i>q</i> grid modulo <i>q</i> = <i>p</i><sup>k</sup>, a matrix adds up the values along each affine line. Its Smith diagonal tells us when each independent output starts to carry information.</p>
+<div class="controls">
+<label><span>Prime <i>p</i></span><select id="prime" aria-label="Prime p"></select></label>
+<label><span>Depth <i>k</i></span><select id="depth" aria-label="Depth k"></select></label>
+<dl class="summary"><div><dt>Side q</dt><dd id="side"></dd></div><div><dt>Directions</dt><dd id="directions"></dd></div><div><dt>Rank q²</dt><dd id="rank"></dd></div></dl>
+<button id="reset">Reset</button>
+</div>
+<noscript>Enable JavaScript to compute the profile locally.</noscript>
+<div class="grid">
+<div class="stack">
+<section class="card" id="profile">
+<div class="eyebrow">01 &nbsp; / &nbsp; The whole board</div>
+<h2>Entries by valuation</h2>
+<p class="caption small">Select a bar to see how the recurrence counts that layer. Each row groups entries divisible by exactly the same power of <i>p</i>.</p>
+<div class="barhead"><span>Layer j</span><button id="scale" aria-pressed="false">Use log scale</button><span>Count m<sub>j</sub></span></div>
+<div id="bars" role="group" aria-label="Smith multiplicities"></div>
+<div class="total"><span>Total entries</span><span id="total"></span></div>
+<p id="legend" class="legend"></p>
+<a class="jump" href="#explain" id="jump"></a>
+</section>
+<section class="card" id="digits">
+<div class="eyebrow">03 &nbsp; / &nbsp; Counting digits</div>
+<h2>Why take two differences?</h2>
+<p class="caption small">At precision <i>r</i>, count the possible outputs modulo <i>p</i><sup>r</sup>. Their number is <i>p</i><sup>Λ<sub>r</sub></sup>. Each diagonal entry with valuation <i>j</i> contributes max(0, <i>r</i> − <i>j</i>) base-<i>p</i> digits to Λ<sub>r</sub>.</p>
+<div id="digitintro"></div>
+<table aria-label="Image lengths and first differences"><thead><tr><th>Precision <i>r</i></th><th>Digits Λ<sub>r</sub></th><th>New digits</th></tr></thead><tbody id="lengths"></tbody></table>
+<div class="formula" id="digitmath"></div>
+<p id="kernel" class="small"></p>
+<details><summary>Where do the digit counts come from?</summary>
+<p class="small">Write <i>Q</i> = <i>q</i>/<i>p</i> and <i>e</i> = <i>q</i> − <i>Q</i>. The draft starts with Λ<sub>0</sub> = 0. For 1 ≤ <i>r</i> &lt; <i>k</i> it uses the current board’s weights and recurses on a smaller board.</p>
+<div class="formula">Λ<sub>r</sub>(<i>k</i>) = <i>R</i><sub>k</sub>(<i>Q</i> + <i>re</i>) + Λ<sub>r−1</sub>(<i>k</i> − 1)<div><i>R</i><sub>k</sub>(<i>n</i>) = ∑<sub>i</sub> max(0, <i>n</i> − <i>w</i><sub>i</sub>)</div></div>
+<p class="small">For <i>r</i> ≥ <i>k</i>, use the total valuation σ = ∑ <i>j m</i><sub>j</sub> and the transferred upper layers. At these precisions the correction restores terms that would otherwise count negative digits.</p>
+<div class="formula">Λ<sub>r</sub> = <i>rq</i>² − σ + ∑<sub>j&gt;r</sub> (<i>j</i> − <i>r</i>) <i>m</i><sub>j</sub></div>
+<div id="sigma" class="small"></div>
+</details>
+</section>
+</div>
+<section class="card" id="explain">
+<div class="eyebrow">02 &nbsp; / &nbsp; Selected layer</div>
+<div class="spread"><h2 id="layer"></h2><div class="nav"><button id="prev" aria-label="Previous layer">←</button><select id="index" aria-label="Layer j"></select><button id="next" aria-label="Next layer">→</button></div></div>
+<div aria-live="polite" aria-atomic="true"><div id="result" class="result serif"></div><p id="meaning" class="small"></p></div>
+<div id="method" class="section"></div>
+<details><summary>How are direction weights assigned?</summary><p class="small">A line has the form <i>ax</i> + <i>by</i> = <i>z</i> modulo <i>q</i>, with at least one unit coefficient. Identify normals up to unit scaling. Each direction gives <i>q</i> intercepts.</p>
+<p class="small">At depth <i>d</i>, set <i>q</i> = <i>p</i><sup>d</sup>. Order the <i>q</i> + <i>q</i>/<i>p</i> directions from index 0. For <i>i</i> = (<i>p</i> + 1)<i>m</i> + <i>s</i> with 0 ≤ <i>s</i> ≤ <i>p</i>, take (1, <i>pm</i> + <i>s</i>) if <i>s</i> &lt; <i>p</i> and (<i>pm</i>, 1) otherwise.</p>
+<div class="formula"><i>w</i><sub>i</sub> = <i>i</i> + ∑<sub>h=1</sub><sup>d−1</sup> φ<sub>h</sub> ⌊<i>i</i>/<i>B</i><sub>h</sub>⌋</div>
+<p class="small">Here φ<sub>h</sub> = (<i>p</i> − 1)<i>p</i><sup>h−1</sup> and <i>B</i><sub>h</sub> = (<i>p</i> + 1)<i>p</i><sup>h−1</sup>. The floor counts earlier normals that agree with the current direction modulo <i>p</i><sup>h</sup> up to unit scaling.</p></details>
+<a class="jump" href="#profile">↑ Return to the profile</a>
+</section>
+</div>
+<footer><p>This offline explorer evaluates a research draft using exact integer arithmetic. Agreement between its formulas is an internal check. Independent verification requires a separate calculation or proof.</p><button id="download">Save profile as CSV ↓</button></footer>
+</main>
+<script>
+'use strict';
+const $ = id=>document.getElementById(id);
+const fmt = n=>n.toLocaleString('en-US');
+const compact = n=>{const s=String(n);return s.length<=10?fmt(n):s[0]+'.'+s.slice(1,5)+'… × 10<sup>'+(s.length-1)+'</sup>'};
+const options = a=>a.map(x=>'<option>'+x+'</option>').join('');
+const sum = a=>a.reduce((x,y)=>x+y,0n);
+const abs = n=>n<0n?-n:n;
+const pct = (a,b)=>Number(a*1000000n/b)/10000;
+const msub = (j,k)=>'<i>m</i><sub>'+j+'</sub>(' + k + ')';
+const tsub = (j,k)=>'<i>T</i><sub>'+j+'</sub>(' + k + ')';
+const primes=[2,3,5,7,11,13,17,19];
+const depths=Array.from({length:24},(_,i)=>i+1);
+$('prime').innerHTML=options(primes);
+$('depth').innerHTML=options(depths);
+function board(p,k,prev){
+  const q=p**BigInt(k), Q=q/p, e=q-Q, D=q+Q, size=q*q;
+  const levels=[];
+  for(let h=1,s=1n;h<k;h++,s*=p) levels.push([(p-1n)*s,(p+1n)*s]);
+  function weight(i){
+    let w=i;
+    for(const [phi,B] of levels) w+=phi*(i/B);
+    return w;
+  }
+  function lower(n){
+    let lo=0n,hi=D;
+    while(lo<hi){
+      const mid=(lo+hi)/2n;
+      if(weight(mid)<n)lo=mid+1n;else hi=mid;
+    }
+    return lo;
+  }
+  // Sum over complete blocks of B, then the last partial block.
+  function R(n){
+    const L=lower(n);
+    let value=n*L-L*(L-1n)/2n;
+    for(const [phi,B] of levels){
+      const d=L/B;
+      value-=phi*(B*d*(d-1n)/2n+(L%B)*d);
+    }
+    return value;
+  }
+  const sigma=(BigInt(k)*size-p*(size-1n)/(p*p-1n))/2n;
+  const tail=k===1?[]:prev.m.slice(k-1);
+  const lengths=[0n];
+  const correction=r=>sum(tail.map((x,t)=>x*BigInt(Math.max(0,k+1+t-r))));
+  for(let r=1;r<k;r++)lengths.push(R(Q+BigInt(r)*e)+prev.lengths[r-1]);
+  for(let r=k;r<=2*k;r++)lengths.push(BigInt(r)*size-sigma+correction(r));
+  const m=lengths.slice(1).map((x,i)=>x-2n*lengths[i]+(i?lengths[i-1]:0n));
+  if(sum(m)!==size||sum(m.map((x,i)=>BigInt(i)*x))!==sigma||m.some(x=>x<0n)||tail.some((x,t)=>m[k+1+t]!==x))throw Error('Profile consistency check failed');
+  return {p,k,q,Q,e,D,size,weight,lower,R,sigma,lengths,m,correction};
+}
+function compute(p,k){
+  const arr=[null];
+  for(let d=1;d<=k;d++)arr.push(board(BigInt(p),d,arr[d-1]));
+  return arr;
+}
+function components(boards,j){
+  const pieces=[];
+  for(let l=j,d=boards.length-1;l>0;l--,d--){
+    const b=boards[d], c=b.Q+BigInt(l)*b.e;
+    pieces.push({l,d,c,b,value:b.R(c+b.e)-2n*b.R(c)+b.R(c-b.e)});
+  }
+  return pieces;
+}
+let boards,b,j=4,logScale=false;
+function load(){
+  const k=Number($('depth').value);
+  boards=compute($('prime').value,k);b=boards[k];
+  j=Math.min(j,b.m.length-1);
+  $('index').innerHTML=options(b.m.map((_,i)=>i));
+  for(const [id,x] of [['side',b.q],['directions',b.D],['rank',b.size]]){
+    $(id).innerHTML=compact(x);$(id).title=fmt(x);
+  }
+  $('total').textContent=fmt(b.size);
+  $('sigma').innerHTML='σ = ½ [<i>kq</i>² − <i>p</i>(<i>q</i>² − 1)/(<i>p</i>² − 1)] = <b>'+fmt(b.sigma)+'</b>.';
+  renderBars();select(j);
+}
+function renderBars(){
+  const mx=b.m.reduce((x,y)=>x>y?x:y);
+  $('bars').style.setProperty('--num',String(mx).length>10?'11ch':Math.max(5,fmt(mx).length+1)+'ch');
+  $('bars').innerHTML=b.m.map((n,i)=>{
+    const width=logScale?100*Math.log10(1+Number(n))/Math.log10(1+Number(mx)):pct(n,mx);
+    return '<button class="bar" aria-pressed="'+(i===j)+'" aria-label="Layer '+i+', '+fmt(n)+' entries" title="'+fmt(n)+'" data-i="'+i+'"><span>'+i+'</span><span class="track"><span class="fill" style="width:'+width+'%;min-width:'+(n?'2':'0')+'px"></span></span><span>'+compact(n)+'</span></button>';
+  }).join('');
+  $('scale').textContent=logScale?'Use linear scale':'Use log scale';
+  $('scale').setAttribute('aria-pressed',logScale);
+  $('legend').textContent=(logScale?'Bar length shows log₁₀(1 + count).':'Linear scale relative to the largest count.')+' Tiny positive counts have a two-pixel minimum.'+(String(mx).length>10?' Long labels are truncated. Select a layer for its exact count.':'');
+}
+function select(i){
+  j=i;
+  const {p,k,m,size}=b;
+  $('index').value=j;
+  $('prev').disabled=j===0;$('next').disabled=j===m.length-1;
+  const bars=$('bars');
+  for(const row of bars.children)row.setAttribute('aria-pressed',Number(row.dataset.i)===j);
+  const r=bars.children[j].getBoundingClientRect(),v=bars.getBoundingClientRect();
+  if(r.top<v.top||r.bottom>v.bottom)bars.scrollTop+=r.top-v.top-v.height/2+r.height/2;
+  $('jump').textContent='Explore layer '+j+' ↓';
+  $('layer').textContent='Valuation '+j;
+  $('result').innerHTML=msub(j,k)+' = '+fmt(m[j]);
+  $('result').classList.toggle('long',String(m[j]).length>13);
+  const share=pct(m[j],size);
+  $('meaning').innerHTML='These entries make up '+(share<.01?'less than 0.01':share.toFixed(2))+'% of the diagonal. '+(j===0?'They are units modulo '+p+'.':'Each is divisible by '+p+'<sup>'+j+'</sup> but not by '+p+'<sup>'+(j+1)+'</sup>.');
+  method();digits();
+}
+function proofRange(j,b){
+  const {p,k,e,Q}=b,r=BigInt(j+1),s=BigInt(k)-r;
+  const M=BigInt(k)*e-BigInt(k-1)*(e/p),n=Q+r*e,m=s*e;
+  const direct=r*e<=M;
+  const heading=direct?'Why the direct argument works here':'How the new argument reaches this layer';
+  const note=direct
+    ? 'The direct construction supplies enough powers of the uniformizer for this step. The complementary argument is unnecessary here.'
+    : 'The direct construction falls short by '+fmt(r*e-M)+' orders. Fourier duality lets us count the primitive image by testing at a lower precision. The proof must also show that the smaller board lifts consistently.';
+  const detail=direct?'':'<div>The primitive target is <i>Q</i> + <i>re</i> = '+fmt(n)+'. Its complementary precision is (<i>k</i> − <i>r</i>)<i>e</i> = <b>'+fmt(m)+'</b>. Together they give <i>ke</i> + <i>Q</i> = '+fmt(n+m)+'.</div>';
+  return '<details class="proof"><summary>'+heading+'</summary><p class="small">The highest precision needed for layer '+j+' is <i>r</i> = '+r+'. In the primitive part, one power of '+p+' has valuation '+fmt(e)+' when the local parameter has valuation one.</p><div class="formula">Required <i>re</i> = '+fmt(r*e)+'<div>Available <i>M</i> = <i>ke</i> − (<i>k</i> − 1)<i>e</i>/<i>p</i> = '+fmt(M)+'</div></div><p class="small">'+note+'</p><div class="small" style="margin-top:8px">'+detail+'</div><p class="small">See pages '+(direct?'3–10':'11–17')+' of the proof draft.</p></details>';
+}
+function method(){
+  const {p,k,q,Q,m,size,sigma,correction,lengths}=b,place=$('method');
+  if(k===1){
+    place.innerHTML='<h3>The starting board</h3><p class="small">At depth one, rank modulo the prime counts the units. All remaining entries have valuation one.</p><div class="formula">'+msub(0,1)+' = <i>p</i>(<i>p</i> + 1)/2 = '+fmt(m[0])+'<div>'+msub(1,1)+' = <i>p</i>(<i>p</i> − 1)/2 = '+fmt(m[1])+'</div></div>';return;
+  }
+  if(!j){
+    const active=b.lower(q);
+    place.innerHTML='<h3>Rank modulo '+p+'</h3><p class="small">Only units survive at the first precision. Each direction with weight below the side length contributes its gap to that threshold.</p><div class="formula">'+msub(0,k)+' = <i>R</i><sub>'+k+'</sub>('+fmt(q)+')<div>= ∑<sub>i</sub> max(0, '+fmt(q)+' − <i>w</i><sub>i</sub>)</div><div>= '+fmt(m[0])+'</div></div><p class="small">The first '+fmt(active)+' directions contribute. The last positive term is '+fmt(q)+' − '+fmt(b.weight(active-1n))+' = '+fmt(q-b.weight(active-1n))+'.</p>';return;
+  }
+  if(j>k){
+    let d=k,l=j,rows='';
+    while(l>d){rows+='<tr><td>'+d+'</td><td>'+l+'</td><td>'+fmt(boards[d].m[l])+'</td></tr>';d--;l-=2}
+    place.innerHTML='<h3>Transfer from a smaller board</h3><p class="small">Above layer <i>k</i>, reduce the depth by one and the valuation by two. Repeat until the new layer reaches the boundary or the starting board.</p><div class="formula">'+msub(j,k)+' = '+msub(j-2,k-1)+' = '+fmt(m[j])+'</div><table><thead><tr><th>Depth</th><th>Layer</th><th>Count</th></tr></thead><tbody>'+rows+'<tr class="hot"><td>'+d+'</td><td>'+l+'</td><td>'+fmt(m[j])+'</td></tr></tbody></table>';return;
+  }
+  if(j>=k-1){
+    place.innerHTML='<h3>Crossing the boundary at precision '+k+'</h3><p class="small">The lower recurrence stops at precision '+(k-1)+'. To get Λ<sub>'+k+'</sub>, start with '+k+' digits for every entry and subtract the total valuation σ. Restore the excess subtraction for entries above layer '+k+'.</p><div class="formula">Λ<sub>'+k+'</sub> = <i>kq</i>² − σ + ∑<sub>t&gt;k</sub> (<i>t</i> − <i>k</i>) <i>m</i><sub>t</sub><div>= '+fmt(BigInt(k)*size)+' − '+fmt(sigma)+' + '+fmt(correction(k))+'</div><div>= '+fmt(lengths[k])+'</div></div><p class="small">Each layer above '+k+' takes its count from two layers lower at depth '+(k-1)+'. '+(j===k?'Apply the same boundary formula at precision '+(k+1)+' as well. ':'')+'The second difference now gives the selected count.</p><div class="formula">'+msub(j,k)+' = '+fmt(lengths[j+1])+' − 2 × '+fmt(lengths[j])+' + '+fmt(lengths[j-1])+'<div>= '+fmt(m[j])+'</div></div>';return;
+  }
+  const pieces=components(boards,j);
+  if(sum(pieces.map(x=>x.value))!==m[j])throw Error('Triangle mismatch');
+  place.innerHTML='<h3>'+(j===1?'One triangular sum':'Add the triangular sums')+'</h3><p class="small">'+(j>1?'Each step lowers the depth and layer by one. Add the counts in the last column. Select a term to inspect its weights.':'The first positive layer uses just the current board.')+'</p><div class="pieces"><div class="cols mini"><span>Term</span><span>Side</span><span>Count</span></div>'+pieces.map(({l,d,b,value},t)=>'<button class="piece" aria-pressed="'+(!t)+'"><span class="serif">'+tsub(l,d)+'</span><span>'+fmt(b.q)+'</span><span>'+fmt(value)+'</span></button>').join('')+'<div class="total"><span>Sum</span><span>'+fmt(m[j])+'</span></div></div><div id="detail" class="section"></div>'+proofRange(j,b);
+  const buttons=[...place.querySelectorAll('.piece')];
+  buttons.forEach((btn,t)=>btn.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',x===btn));triangle(pieces[t])});
+  triangle(pieces[0]);
+}
+function triangle({l,d,c,b,value}){
+  const {e,Q,weight,lower,D}=b;
+  const lo=lower(c-e+1n),hi=lower(c+e),n=hi-lo;
+  const span=n>1n?n-1n:1n,steps=Number(span>1000n?1000n:span);
+  const x=w=>20+Number(440000n*(w-c+e)/(2n*e))/1000;
+  const y=w=>14+Number(abs(w-c)*110000n/e)/1000;
+  let marks='';
+  const samples=n>160n?160n:n;
+  for(let t=0n;t<samples;t++){
+    const w=weight(lo+(samples>1n?t*span/(samples-1n):0n));
+    marks+='M'+x(w)+' 124V'+y(w);
+  }
+  const detail=$('detail');
+  detail.innerHTML='<h3>Inside '+tsub(l,d)+'</h3><p class="small">At depth '+d+', <i>Q</i> = '+fmt(Q)+' and <i>e</i> = '+fmt(e)+'. Center the triangle at <i>c</i> = <i>Q</i> + '+l+'<i>e</i> = '+fmt(c)+'. A direction contributes the height above its weight.</p><svg id="triangle" viewBox="0 0 480 150" role="img" aria-label="Triangular contribution, highest at the center and zero at both endpoints"><path d="M20 124L240 14L460 124Z" fill="#e8f4ef" stroke="#82b6ab"/><path d="'+marks+'" stroke="#107669" stroke-width="'+(n<55n?3:1.4)+'"/><path d="M20 124H460" stroke="#526675"/><g font-size="14" fill="#526675"><text x="20" y="144">'+(String(c).length>10?'c − e':fmt(c-e))+'</text><text x="240" y="144" text-anchor="middle">'+(String(c).length>10?'c':fmt(c))+'</text><text x="460" y="144" text-anchor="end">'+(String(c).length>10?'c + e':fmt(c+e))+'</text></g><path id="stem" stroke="#bc8125" stroke-width="4"/><circle id="tip" r="5" fill="#bc8125" stroke="white"/></svg><p id="window">'+fmt(n)+' of '+fmt(D)+' weights lie strictly inside the triangle.'+(n>160n?' The plot samples 160 of them.':'')+'</p><label class="mini" for="direction">Inspect a contributing direction'+(span>1000n?' · sampled':'')+'</label><input type="range" id="direction" min="0" max="'+steps+'" value="'+Math.round(steps/2)+'" '+(n<=1n?'disabled':'')+'><div id="probe"></div><p class="small" style="margin-top:10px">Adding every positive height gives <b>'+fmt(value)+'</b>. This triangle comes from taking the second difference of the cutoff sum <i>R</i>, with step <i>e</i>.</p>';
+  function update(){
+    const i=lo+BigInt($('direction').value)*(n-1n)/BigInt(steps),w=weight(i);
+    $('stem').setAttribute('d','M'+x(w)+' 124V'+y(w));
+    $('tip').setAttribute('cx',x(w));$('tip').setAttribute('cy',y(w));
+    $('probe').innerHTML='Direction '+fmt(i)+' has weight '+fmt(w)+'.<br>Height = '+fmt(e)+' − |'+fmt(w)+' − '+fmt(c)+'| = <b>'+fmt(e-abs(w-c))+'</b>.';
+  }
+  $('direction').oninput=update;update();
+}
+function digits(){
+  const {p,m,lengths:L,size}=b;
+  const inc=r=>r?L[r]-L[r-1]:0n;
+  $('digitintro').innerHTML='<p class="small caption">At precision '+j+', a multiple of '+p+'<sup>'+j+'</sup> '+(j?'vanishes':'contributes no digits')+'. At precision '+(j+1)+', each entry in this layer supplies its first digit. The increase in the new-digit count isolates exactly those entries.</p>';
+  $('lengths').innerHTML=(j?[j-1,j,j+1]:[0,1]).map(r=>'<tr class="'+(r===j+1?'hot':'')+'"><td>'+r+'</td><td>'+fmt(L[r])+'</td><td>'+fmt(inc(r))+'</td></tr>').join('');
+  $('digitmath').innerHTML='<i>m</i><sub>'+j+'</sub> = '+fmt(inc(j+1))+' − '+fmt(inc(j))+' = '+fmt(m[j]);
+  $('kernel').innerHTML='At precision '+(j+1)+', the input has '+fmt(BigInt(j+1)*size)+' digits. The image has '+fmt(L[j+1])+' digits, leaving '+fmt(BigInt(j+1)*size-L[j+1])+' digits in the kernel.';
+}
+$('prime').onchange=$('depth').onchange=load;
+$('index').onchange=()=>select(Number($('index').value));
+$('bars').onclick=ev=>{const row=ev.target.closest('.bar');if(row)select(Number(row.dataset.i))};
+$('prev').onclick=()=>select(j-1);
+$('next').onclick=()=>select(j+1);
+$('scale').onclick=()=>{logScale=!logScale;renderBars();select(j)};
+$('download').onclick=()=>{
+  const csv=['prime,depth,layer_j,multiplicity,precision_r,image_length,new_digits',...b.m.map((n,i)=>[b.p,b.k,i,n,i+1,b.lengths[i+1],b.lengths[i+1]-b.lengths[i]].join(','))].join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='Smith-p'+b.p+'-k'+b.k+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+function reset(){
+  $('prime').value=3;$('depth').value=6;j=4;logScale=false;load();$('bars').scrollTop=0;
+}
+$('reset').onclick=reset;
+reset();
+</script>
+</body>
+</html>

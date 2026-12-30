@@ -65,11 +65,11 @@ Run `python3 verify_results.py` to compare saved measurements with the formula. 
 
 ## Higher Smith layers
 
-[Draft PDF](smith/Affine-Smith-profile.pdf) · [LaTeX source](smith/affine-smith.tex) · [Evaluator and reproduction guide](smith/README.md)
+[All-depth draft](smith/duality/Affine-Smith-duality.pdf) · [Formula and checks](smith/duality/) · [Lean coverage](SmithProfile/) · [Earlier draft](smith/)
 
-The rank above is the first entry $m_0$ of the Smith profile. The [follow-up](smith/) counts which additional readings become distinguishable when line sums are taken modulo higher powers of $p$. It gives an argument for $m_2$ at every prime and depth, with one small finite check. The proposed recurrence for the full profile is proved in the draft for $k \le p+1$ and covers a growing range of layers beyond that. Its unrestricted extension remains conjectural.
+The rank above is the first Smith multiplicity $m_0$. How many new readings can be distinguished as the precision increases from $p$ to $p^2$, then to $p^3$, and so on? The new draft proposes a recurrence for every prime and every depth. A complementary-precision argument addresses the range left open in the earlier draft. Together with Babanskyy’s boundary identities, the recurrence would determine every $m_j$.
 
-The Smith argument awaits independent review. The Lean verification here covers the original rank theorem only.
+**Review status.** ChatGPT developed the argument. It awaits independent review. Lean proves the matrix lower bound at every precision, the reflection identities and several reductions. The full recurrence is conditional in Lean. The [audit](SmithAudit.lean) exposes its two remaining arithmetic inputs.
 
 ## Scope and prior work
 

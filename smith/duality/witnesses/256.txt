@@ -1,0 +1,8 @@
+Verified all 384 directions at each of 7 precisions.
+mod 2  length 13824  cumulative 13824  m_0 = 13824
+mod 4  length 32256  cumulative 18432  m_1 = 4608
+mod 8  length 58236  cumulative 25980  m_2 = 7548
+mod 16  length 90174  cumulative 31938  m_3 = 5958
+mod 32  length 127038  cumulative 36864  m_4 = 4926
+mod 64  length 172122  cumulative 45084  m_5 = 8220
+mod 128  length 223836  cumulative 51714  m_6 = 6630

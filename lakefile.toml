@@ -1,9 +1,12 @@
 name = "affine_rank"
 version = "0.1.0"
-defaultTargets = ["AffineRank"]
+defaultTargets = ["AffineRank", "SmithProfile"]
 
 [[lean_lib]]
 name = "AffineRank"
+
+[[lean_lib]]
+name = "SmithProfile"
 
 [[require]]
 name = "mathlib"
